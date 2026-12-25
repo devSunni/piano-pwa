@@ -89,7 +89,21 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      overscroll-behavior-y: contain;
       touch-action: manipulation;
+    }
+
+    img, svg, button {
+      -webkit-touch-callout: none;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
     }
 
     /* App Shell */
@@ -807,6 +821,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
       touch-action: none;
       transition: all 0.1s ease;
     }
@@ -1263,6 +1279,532 @@
       0%, 100% { transform: translateX(-50%) translateY(0); }
       50% { transform: translateX(-50%) translateY(-5px); }
     }
+
+    /* PIANOMONICA Practice Mode Styles */
+    .mode-btn.pm-btn {
+      color: #6ee7b7;
+    }
+
+    .mode-btn.pm-btn.active {
+      background: linear-gradient(135deg, #059669 0%, #f59e0b 100%);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    }
+
+    .practice-panel {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 14px;
+      background: linear-gradient(135deg, #101927 0%, #131c2e 55%, #16212c 100%);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      flex-shrink: 0;
+    }
+
+    .app-shell.practice-active .practice-panel {
+      display: flex;
+    }
+
+    .app-shell.practice-active .studio-deck,
+    .app-shell.practice-active .flex-stage,
+    .app-shell.practice-active .flex-hinge-indicator,
+    .app-shell.practice-active .kids-panel {
+      display: none !important;
+    }
+
+    .pm-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pm-song-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .pm-song-picker-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      max-width: 100%;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pm-song-picker-btn:hover {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--accent);
+    }
+
+    .pm-song-title-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 340px;
+    }
+
+    .pm-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pm-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      flex-wrap: wrap;
+    }
+
+    .pm-ctrl-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pm-seg {
+      display: inline-flex;
+      background: #0c0f16;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .pm-seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+
+    .pm-seg button.active {
+      background: var(--bg-panel-alt);
+      color: var(--accent);
+    }
+
+    .pm-seg button[data-hand="lh"].active {
+      color: var(--accent-blue);
+    }
+
+    .pm-tempo-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: #0c0f16;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      height: 28px;
+    }
+
+    .pm-tempo-stepper button {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 7px;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .pm-tempo-stepper button:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .pm-tempo-val {
+      color: var(--accent) !important;
+      min-width: 82px;
+      font-size: 11px !important;
+      padding: 0 6px !important;
+    }
+
+    .pm-progress-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pm-progress-bar {
+      width: 96px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .pm-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8 0%, #f59e0b 55%, #10b981 100%);
+      border-radius: 999px;
+      transition: width 0.16s ease;
+    }
+
+    .pm-progress-text {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fde68a;
+      white-space: nowrap;
+    }
+
+    .pm-timeline-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      background: rgba(8, 11, 18, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 6px 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .pm-timeline-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pm-step-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      padding: 4px 7px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      flex-shrink: 0;
+      gap: 2px;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .pm-step-chip:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .pm-step-chip.done {
+      opacity: 0.42;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .pm-step-chip.current {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #fbbf24;
+      transform: scale(1.06);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .pm-chip-rh {
+      font-size: 12px;
+      font-weight: 800;
+      color: #fcd34d;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .pm-chip-lh {
+      font-size: 10px;
+      font-weight: 700;
+      color: #7dd3fc;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .pm-tip-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .pm-tip-bar strong {
+      color: #6ee7b7;
+      margin-right: 4px;
+    }
+
+    .pm-tip-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .pm-cheer-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.25) 0%, rgba(245, 158, 11, 0.25) 100%);
+      border: 1px solid #34d399;
+      color: #ecfdf5;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .pm-cheer-banner.show {
+      display: flex;
+    }
+
+    /* Practice Target Key Highlights (RH = Amber, LH = Sky Blue) */
+    .white-key.guide-rh {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde047 62%, #f59e0b 100%) !important;
+      box-shadow: inset 0 -5px 0 rgba(180, 83, 9, 0.45), 0 0 20px rgba(245, 158, 11, 0.8) !important;
+      animation: kidsKeyPulse 0.9s ease-in-out infinite;
+    }
+
+    .black-key.guide-rh {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%) !important;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.9) !important;
+      animation: kidsKeyPulse 0.9s ease-in-out infinite;
+    }
+
+    .white-key.guide-lh {
+      background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 62%, #0284c7 100%) !important;
+      box-shadow: inset 0 -5px 0 rgba(3, 105, 161, 0.45), 0 0 20px rgba(56, 189, 248, 0.8) !important;
+      animation: kidsKeyPulse 0.9s ease-in-out infinite;
+    }
+
+    .black-key.guide-lh {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%) !important;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.9) !important;
+      animation: kidsKeyPulse 0.9s ease-in-out infinite;
+    }
+
+    .white-key.guide-satisfied,
+    .black-key.guide-satisfied {
+      background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%) !important;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.85) !important;
+      animation: none;
+    }
+
+    .pm-key-badge {
+      position: absolute;
+      top: 63%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 9;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .pm-key-badge.rh {
+      background: #b45309;
+      border: 1px solid #fef08a;
+    }
+
+    .pm-key-badge.lh {
+      background: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .black-key .pm-key-badge {
+      top: 5px;
+      font-size: 9px;
+      padding: 1px 4px;
+    }
+
+    /* PIANOMONICA Song Library Modal */
+    .pm-modal-card {
+      width: 100%;
+      max-width: 720px;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
+    }
+
+    .pm-library-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pm-cat-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pm-cat-pill {
+      border: 1px solid var(--border-subtle);
+      background: #0c0f16;
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pm-cat-pill.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--accent);
+      color: #fde68a;
+    }
+
+    .pm-search-input {
+      width: 100%;
+      background: #0c0f16;
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .pm-search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .pm-song-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+      min-height: 160px;
+    }
+
+    @media (min-width: 620px) {
+      .pm-song-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .pm-song-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--bg-panel-alt);
+      border: 1.5px solid var(--border-subtle);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.14s, background 0.14s, transform 0.1s;
+    }
+
+    .pm-song-card:hover {
+      border-color: var(--accent);
+      background: #232b3e;
+    }
+
+    .pm-song-card.selected {
+      border-color: var(--accent);
+      background: rgba(245, 158, 11, 0.14);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+
+    .pm-song-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+
+    .pm-song-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .pm-song-card-sub {
+      font-size: 11px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pm-done-tag {
+      color: #34d399;
+      font-weight: 800;
+    }
+
+    @media (max-width: 720px) {
+      .practice-panel {
+        padding: 6px 10px;
+        gap: 5px;
+      }
+      .pm-song-title-text {
+        max-width: 170px;
+      }
+      .pm-meta-pill {
+        display: none;
+      }
+      .pm-tip-bar {
+        display: none;
+      }
+      .pm-progress-bar {
+        width: 64px;
+      }
+      .pm-step-chip {
+        min-width: 42px;
+        padding: 3px 5px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1291,6 +1833,7 @@
         <button type="button" class="mode-btn" data-mode="dual" id="modeDualBtn">2단 양손</button>
         <button type="button" class="mode-btn" data-mode="single" id="modeSingleBtn">1단 와이드</button>
         <button type="button" class="mode-btn kids-btn" data-mode="kids" id="modeKidsBtn">★ 어린이 배우기</button>
+        <button type="button" class="mode-btn pm-btn" data-mode="practice" id="modePracticeBtn">🎹 모니카 연습</button>
       </nav>
 
       <div class="quick-actions">
@@ -1346,6 +1889,70 @@
       <div class="kids-cheer-banner" id="kidsCheerBanner">
         <span id="kidsCheerText">🎉 와! 곡을 끝까지 연주했어요! 참 잘했어요!</span>
         <button type="button" class="icon-btn active" id="kidsPlayAgainBtn">다시 치기</button>
+      </div>
+    </section>
+
+    <!-- PIANOMONICA Practice Mode Panel -->
+    <section class="practice-panel" id="practicePanel" aria-label="피아노모니카 곡 연습 패널">
+      <div class="pm-top-row">
+        <div class="pm-song-bar">
+          <button type="button" class="icon-btn" id="pmPrevSongBtn" style="height:32px; padding:0 8px;" title="이전 곡">◀</button>
+          <button type="button" class="pm-song-picker-btn" id="pmOpenLibraryBtn" title="PIANO MONICA 곡 라이브러리 열기">
+            <span>📚</span>
+            <span class="pm-song-title-text" id="pmCurrentSongTitle">곡을 선택하세요</span>
+            <span style="color:var(--accent); font-size:10px;">▾</span>
+          </button>
+          <button type="button" class="icon-btn" id="pmNextSongBtn" style="height:32px; padding:0 8px;" title="다음 곡">▶</button>
+          <span class="pm-meta-pill" id="pmSongMetaPill">입문 · C Major</span>
+        </div>
+
+        <div class="pm-progress-group">
+          <div class="pm-progress-bar">
+            <div class="pm-progress-fill" id="pmProgressFill"></div>
+          </div>
+          <span class="pm-progress-text" id="pmProgressText">0 / 0</span>
+        </div>
+      </div>
+
+      <div class="pm-controls-row">
+        <div class="pm-ctrl-cluster">
+          <div class="pm-seg" id="pmHandSelector" role="group" aria-label="연습 손 선택">
+            <button type="button" data-hand="both" class="active">양손</button>
+            <button type="button" data-hand="rh">오른손</button>
+            <button type="button" data-hand="lh">왼손</button>
+          </div>
+
+          <select id="pmSectionSelect" class="select-input" style="height:28px; padding:2px 8px; font-size:11px;" aria-label="연습 구간 선택"></select>
+
+          <div class="pm-tempo-stepper" aria-label="템포 조절">
+            <button type="button" id="pmTempoDownBtn" title="느리게 (-5%)">−</button>
+            <button type="button" id="pmTempoResetBtn" class="pm-tempo-val" title="원템포(100%)로 복원">100% · 116</button>
+            <button type="button" id="pmTempoUpBtn" title="빠르게 (+5%)">+</button>
+          </div>
+        </div>
+
+        <div class="pm-ctrl-cluster">
+          <button type="button" class="icon-btn" id="pmPreviewBtn" style="height:28px; padding:0 10px; font-size:11px;">▶ 미리듣기</button>
+          <button type="button" class="icon-btn" id="pmLoopBtn" style="height:28px; padding:0 8px; font-size:11px;" title="구간 반복">🔁 반복</button>
+          <button type="button" class="icon-btn active" id="pmFingerBtn" style="height:28px; padding:0 8px; font-size:11px;" title="손가락번호/계이름 표시">🖐 번호</button>
+          <button type="button" class="icon-btn active" id="pmAccompanyBtn" style="height:28px; padding:0 8px; font-size:11px; display:none;" title="한손 연습 시 반대손 자동 반주">♪ 반주</button>
+          <button type="button" class="icon-btn" id="pmRestartBtn" style="height:28px; padding:0 8px; font-size:11px;" title="처음부터 다시 연습">↺ 처음</button>
+        </div>
+      </div>
+
+      <div class="pm-timeline-strip" id="pmTimelineStrip" aria-label="다음 칠 음 안내 타임라인"></div>
+
+      <div class="pm-tip-bar" id="pmTipBar" title="클릭해서 다음 팁 보기">
+        <span class="pm-tip-text" id="pmTipText"><strong>💡 팁</strong> 반짝이는 건반을 누르면 다음 음으로 넘어갑니다.</span>
+        <span style="font-size:10px; color:var(--text-muted); white-space:nowrap;" id="pmTipCounter">1/2</span>
+      </div>
+
+      <div class="pm-cheer-banner" id="pmCheerBanner">
+        <span id="pmCheerText">🎉 완주 성공!</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="icon-btn active" id="pmPracticeAgainBtn" style="height:26px; font-size:11px;">다시 연습</button>
+          <button type="button" class="icon-btn" id="pmNextAfterWinBtn" style="height:26px; font-size:11px;">다음 곡 ▶</button>
+        </div>
       </div>
     </section>
 
@@ -1478,7 +2085,7 @@
         <div class="row-header">
           <div class="row-badge">
             <span class="row-dot lower"></span>
-            <span>하단 건반 (왼손 · 베이스/코드)</span>
+            <span id="lowerRowTitle">하단 건반 (왼손 · 베이스/코드)</span>
           </div>
           <div class="row-mini-controls">
             <span class="ctrl-label">옥타브</span>
@@ -1547,9 +2154,29 @@
     </div>
   </div>
 
+  <!-- PIANOMONICA Song Library Modal -->
+  <div class="modal-backdrop" id="pmLibraryModal">
+    <div class="pm-modal-card" role="dialog" aria-modal="true" aria-labelledby="pmLibraryTitle">
+      <div class="modal-header" style="margin-bottom:0;">
+        <div>
+          <h3 id="pmLibraryTitle" style="margin:0;">🎹 PIANO MONICA 연습 곡 라이브러리</h3>
+          <span style="font-size:11px; color:var(--text-secondary);" id="pmLibrarySubtitle">오프라인 23곡 · 오른손/왼손/양손 따라치기 지원</span>
+        </div>
+        <button type="button" class="icon-btn" id="pmCloseLibraryBtn">닫기</button>
+      </div>
+      <div class="pm-library-toolbar">
+        <div class="pm-cat-pills" id="pmCategoryPills"></div>
+        <input type="search" id="pmSongSearch" class="pm-search-input" placeholder="곡 제목, 작곡가, 코드(XM_01, AC_01, KB_01) 검색..." autocomplete="off" />
+      </div>
+      <div class="pm-song-grid" id="pmSongGrid"></div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
+  <script src="./data/pianomonica-songs.js"></script>
+  <script src="./practice-engine.js"></script>
   <script>
     (() => {
       'use strict';
@@ -1572,14 +2199,28 @@
         12: 'K', 13: 'O', 14: 'L', 15: 'P', 16: ';', 17: "'"
       };
 
+      // Native touch guard: block long-press context menu and drag popups outside inputs
+      document.addEventListener('contextmenu', (e) => {
+        if (!e.target || !e.target.closest('input, textarea, select')) e.preventDefault();
+      });
+      document.addEventListener('dragstart', (e) => {
+        if (!e.target || !e.target.closest('input, textarea, select')) e.preventDefault();
+      });
+
+      const PM_SONGS = Array.isArray(window.PIANOMONICA_SONGS) ? window.PIANOMONICA_SONGS : [];
+      const PM_CATEGORIES = Array.isArray(window.PIANOMONICA_CATEGORIES) ? window.PIANOMONICA_CATEGORIES : [];
+      const PM_ENGINE = window.PianoPracticeEngine || null;
+
       // --- App State ---
       const state = {
-        mode: 'kids',          // 'auto' | 'dual' | 'flex' | 'single' | 'kids'
+        mode: 'kids',          // 'auto' | 'dual' | 'flex' | 'single' | 'kids' | 'practice'
         resolvedLayout: 'single',
         voice: 'grand',        // 'grand' | 'epiano' | 'bright' | 'pad' | 'musicbox'
         reverbMix: 0.32,
         masterVolume: 0.80,
         whiteKeyCount: 14,     // 8..22
+        upperWhiteKeyCount: null, // optional per-row override in Practice Mode
+        lowerWhiteKeyCount: null,
         upperOctave: 4,        // starts at C4
         lowerOctave: 2,        // starts at C2
         sustainHold: false,
@@ -1598,14 +2239,33 @@
         kidsMode: false,
         kidsSongId: 'twinkle',
         kidsStep: 0,
-        kidsSavedSettings: null
+        kidsSavedSettings: null,
+        practiceMode: false,
+        practiceSongId: (PM_SONGS[0] && PM_SONGS[0].id) || 'XM_01',
+        practiceCategory: 'all',
+        practiceSearch: '',
+        practiceHand: 'both',       // 'both' | 'rh' | 'lh'
+        practiceTempoPct: 100,      // 50..125
+        practiceSectionId: 'full',
+        practiceLoop: false,
+        practiceShowFinger: true,
+        practiceAccompany: true,
+        practiceStep: 0,
+        practiceSteps: [],
+        practiceSatisfied: new Set(),
+        practiceHits: 0,
+        practiceMisses: 0,
+        practiceTipIdx: 0,
+        practiceCompletedSongs: [],
+        practicePreviewing: false,
+        practiceSavedSettings: null
       };
 
       // Load saved preferences safely
       try {
         const saved = JSON.parse(localStorage.getItem('zfold7_piano_prefs') || 'null');
         if (saved && typeof saved === 'object') {
-          if (['auto', 'dual', 'flex', 'single', 'kids'].includes(saved.mode)) state.mode = saved.mode;
+          if (['auto', 'dual', 'flex', 'single', 'kids', 'practice'].includes(saved.mode)) state.mode = saved.mode;
           if (saved.voice) state.voice = saved.voice;
           if (typeof saved.reverbMix === 'number') state.reverbMix = Math.min(1, Math.max(0, saved.reverbMix));
           if (typeof saved.masterVolume === 'number') state.masterVolume = Math.min(1, Math.max(0, saved.masterVolume));
@@ -1618,14 +2278,33 @@
           if (['en', 'ko', 'off'].includes(saved.labelMode)) state.labelMode = saved.labelMode;
           if (typeof saved.bpm === 'number') state.bpm = Math.min(240, Math.max(40, saved.bpm));
           if (typeof saved.kidsSongId === 'string' && saved.kidsSongId) state.kidsSongId = saved.kidsSongId;
+          if (typeof saved.practiceSongId === 'string' && PM_SONGS.some((s) => s.id === saved.practiceSongId)) {
+            state.practiceSongId = saved.practiceSongId;
+          }
+          if (typeof saved.practiceCategory === 'string') state.practiceCategory = saved.practiceCategory;
+          if (['both', 'rh', 'lh'].includes(saved.practiceHand)) state.practiceHand = saved.practiceHand;
+          if (typeof saved.practiceTempoPct === 'number') {
+            state.practiceTempoPct = Math.min(125, Math.max(50, Math.round(saved.practiceTempoPct)));
+          }
+          if (typeof saved.practiceSectionId === 'string' && saved.practiceSectionId) state.practiceSectionId = saved.practiceSectionId;
+          if (typeof saved.practiceLoop === 'boolean') state.practiceLoop = saved.practiceLoop;
+          if (typeof saved.practiceShowFinger === 'boolean') state.practiceShowFinger = saved.practiceShowFinger;
+          if (typeof saved.practiceAccompany === 'boolean') state.practiceAccompany = saved.practiceAccompany;
+          if (Array.isArray(saved.practiceCompletedSongs)) {
+            state.practiceCompletedSongs = saved.practiceCompletedSongs.filter((id) => typeof id === 'string');
+          }
         }
       } catch (e) {}
 
       function savePrefs() {
         try {
-          const baseKeys = (state.kidsMode && state.kidsSavedSettings) ? state.kidsSavedSettings.whiteKeyCount : state.whiteKeyCount;
-          const baseUpper = (state.kidsMode && state.kidsSavedSettings) ? state.kidsSavedSettings.upperOctave : state.upperOctave;
-          const baseLabel = (state.kidsMode && state.kidsSavedSettings) ? state.kidsSavedSettings.labelMode : state.labelMode;
+          const savedCtx = (state.kidsMode && state.kidsSavedSettings)
+            ? state.kidsSavedSettings
+            : (state.practiceMode && state.practiceSavedSettings ? state.practiceSavedSettings : null);
+          const baseKeys = savedCtx ? savedCtx.whiteKeyCount : state.whiteKeyCount;
+          const baseUpper = savedCtx ? savedCtx.upperOctave : state.upperOctave;
+          const baseLower = (savedCtx && typeof savedCtx.lowerOctave === 'number') ? savedCtx.lowerOctave : state.lowerOctave;
+          const baseLabel = savedCtx ? savedCtx.labelMode : state.labelMode;
           localStorage.setItem('zfold7_piano_prefs', JSON.stringify({
             mode: state.mode,
             voice: state.voice,
@@ -1633,13 +2312,22 @@
             masterVolume: state.masterVolume,
             whiteKeyCount: baseKeys,
             upperOctave: baseUpper,
-            lowerOctave: state.lowerOctave,
+            lowerOctave: baseLower,
             sustainLock: state.sustainLock,
             glissando: state.glissando,
             velocitySensitive: state.velocitySensitive,
             labelMode: baseLabel,
             bpm: state.bpm,
-            kidsSongId: state.kidsSongId
+            kidsSongId: state.kidsSongId,
+            practiceSongId: state.practiceSongId,
+            practiceCategory: state.practiceCategory,
+            practiceHand: state.practiceHand,
+            practiceTempoPct: state.practiceTempoPct,
+            practiceSectionId: state.practiceSectionId,
+            practiceLoop: state.practiceLoop,
+            practiceShowFinger: state.practiceShowFinger,
+            practiceAccompany: state.practiceAccompany,
+            practiceCompletedSongs: state.practiceCompletedSongs
           }));
         } catch (e) {}
       }
@@ -1760,6 +2448,9 @@
         updateChordMonitor();
         if (record && state.kidsMode) {
           handleKidsNoteInput(midi);
+        }
+        if (record && state.practiceMode && !state.practicePreviewing) {
+          handlePracticeNoteInput(midi);
         }
 
         if (record && state.isRecording) {
@@ -2119,13 +2810,17 @@
       function renderAllKeyboards() {
         const upperEl = document.getElementById('upperKeys');
         const lowerEl = document.getElementById('lowerKeys');
-        buildKeyboard(upperEl, state.upperOctave, state.whiteKeyCount, 'upper');
-        buildKeyboard(lowerEl, state.lowerOctave, state.whiteKeyCount, 'lower');
+        const upperCount = state.upperWhiteKeyCount || state.whiteKeyCount;
+        const lowerCount = state.lowerWhiteKeyCount || state.whiteKeyCount;
+        const upperRowStyle = (state.practiceMode && state.practiceHand === 'lh') ? 'lower' : 'upper';
+        buildKeyboard(upperEl, state.upperOctave, upperCount, upperRowStyle);
+        buildKeyboard(lowerEl, state.lowerOctave, lowerCount, 'lower');
 
         document.getElementById('upperOctVal').textContent = `C${state.upperOctave}`;
         document.getElementById('lowerOctVal').textContent = `C${state.lowerOctave}`;
         document.getElementById('keysCountVal').textContent = String(state.whiteKeyCount);
         if (state.kidsMode) updateKidsGuideHighlight();
+        if (state.practiceMode) updatePracticeGuideHighlight();
       }
 
       function updateKeyVisuals(midi, pressed) {
@@ -2286,6 +2981,33 @@
         }
 
         const enteringKids = state.mode === 'kids';
+        const enteringPractice = state.mode === 'practice';
+
+        if (!enteringKids && state.kidsMode) {
+          state.kidsMode = false;
+          if (state.kidsSavedSettings) {
+            state.whiteKeyCount = state.kidsSavedSettings.whiteKeyCount;
+            state.upperOctave = state.kidsSavedSettings.upperOctave;
+            state.labelMode = state.kidsSavedSettings.labelMode;
+            state.kidsSavedSettings = null;
+            updateLabelBtnText();
+          }
+        }
+
+        if (!enteringPractice && state.practiceMode) {
+          state.practiceMode = false;
+          state.upperWhiteKeyCount = null;
+          state.lowerWhiteKeyCount = null;
+          if (state.practiceSavedSettings) {
+            state.whiteKeyCount = state.practiceSavedSettings.whiteKeyCount;
+            state.upperOctave = state.practiceSavedSettings.upperOctave;
+            state.lowerOctave = state.practiceSavedSettings.lowerOctave;
+            state.labelMode = state.practiceSavedSettings.labelMode;
+            state.practiceSavedSettings = null;
+            updateLabelBtnText();
+          }
+        }
+
         if (enteringKids && !state.kidsMode) {
           state.kidsSavedSettings = {
             whiteKeyCount: state.whiteKeyCount,
@@ -2298,30 +3020,57 @@
           state.labelMode = 'ko';
           state.kidsStep = 0;
           updateLabelBtnText();
-        } else if (!enteringKids && state.kidsMode) {
-          state.kidsMode = false;
-          if (state.kidsSavedSettings) {
-            state.whiteKeyCount = state.kidsSavedSettings.whiteKeyCount;
-            state.upperOctave = state.kidsSavedSettings.upperOctave;
-            state.labelMode = state.kidsSavedSettings.labelMode;
-            state.kidsSavedSettings = null;
-            updateLabelBtnText();
-          }
         }
 
-        state.resolvedLayout = enteringKids ? 'single' : target;
-        shell.classList.remove('layout-dual', 'layout-flex', 'layout-single', 'kids-active');
+        if (enteringPractice && !state.practiceMode) {
+          state.practiceSavedSettings = {
+            whiteKeyCount: state.whiteKeyCount,
+            upperOctave: state.upperOctave,
+            lowerOctave: state.lowerOctave,
+            labelMode: state.labelMode
+          };
+          state.practiceMode = true;
+          state.labelMode = 'ko';
+          updateLabelBtnText();
+        }
+
+        const lowerTitle = document.getElementById('lowerRowTitle');
+        if (state.practiceMode) {
+          fitPracticeKeyboardRanges();
+          state.resolvedLayout = state.practiceHand === 'both' ? 'dual' : 'single';
+        } else {
+          state.resolvedLayout = enteringKids ? 'single' : target;
+        }
+
+        shell.classList.remove('layout-dual', 'layout-flex', 'layout-single', 'kids-active', 'practice-active');
         shell.classList.add(`layout-${state.resolvedLayout}`);
         if (state.kidsMode) shell.classList.add('kids-active');
+        if (state.practiceMode) shell.classList.add('practice-active');
 
         if (state.kidsMode) {
           badge.textContent = '어린이 배우기 · 큰 무지개 도레미 건반';
           upperTitle.textContent = '무지개 도레미 건반 (반짝이는 건반을 눌러보세요!)';
+          if (lowerTitle) lowerTitle.textContent = '하단 건반 (왼손 · 베이스/코드)';
           renderAllKeyboards();
           renderKidsGuide();
+        } else if (state.practiceMode) {
+          const song = getCurrentPracticeSong();
+          badge.textContent = song ? `PIANO MONICA 연습 · ${song.categoryLabel}` : 'PIANO MONICA 곡 연습';
+          if (state.practiceHand === 'lh') {
+            upperTitle.textContent = '왼손 연습 건반 (베이스 · 반주)';
+          } else if (state.practiceHand === 'rh') {
+            upperTitle.textContent = '오른손 연습 건반 (멜로디)';
+          } else {
+            upperTitle.textContent = '상단 건반 (오른손 · 멜로디 — 노랑 가이드)';
+            if (lowerTitle) lowerTitle.textContent = '하단 건반 (왼손 · 반주 — 파랑 가이드)';
+          }
+          rebuildPracticeSession(false);
+          renderAllKeyboards();
+          renderPracticeUI();
         } else if (target === 'dual') {
           badge.textContent = '와이드 화면 · 2단 양손 건반';
           upperTitle.textContent = '상단 건반 (오른손 · 멜로디)';
+          if (lowerTitle) lowerTitle.textContent = '하단 건반 (왼손 · 베이스/코드)';
           renderAllKeyboards();
         } else if (target === 'flex') {
           badge.textContent = '플렉스 모드 · 상단 모니터 / 하단 건반';
@@ -2349,7 +3098,8 @@
             dual: '2단 양손 건반 모드',
             flex: '플렉스 모드 (상단 모니터 / 하단 건반)',
             single: '1단 와이드 건반 모드',
-            kids: '어린이 도레미 배우기 모드 시작!'
+            kids: '어린이 도레미 배우기 모드 시작!',
+            practice: 'PIANO MONICA 따라치기 연습 모드 시작!'
           };
           showToast(modeLabelMap[state.mode]);
         });
@@ -2574,9 +3324,16 @@
         state.playbackTimers.forEach((t) => clearTimeout(t));
         state.playbackTimers = [];
         state.isPlayingBack = false;
+        state.practicePreviewing = false;
         playRecBtn.classList.remove('playing');
+        const pmPrevBtn = document.getElementById('pmPreviewBtn');
+        if (pmPrevBtn) {
+          pmPrevBtn.classList.remove('playing');
+          pmPrevBtn.textContent = '▶ 미리듣기';
+        }
         // Release any lingering playback notes
         [...heldNotes.keys()].forEach((m) => triggerNoteOff(m, false));
+        if (state.practiceMode) updatePracticeGuideHighlight();
       }
 
       recordBtn.addEventListener('click', () => {
@@ -2934,6 +3691,479 @@
           state.playbackTimers.push(setTimeout(() => triggerNoteOff(n.midi, false), start + 360));
         });
         state.playbackTimers.push(setTimeout(() => stopPlayback(), song.notes.length * 430 + 300));
+      });
+
+      // --- PIANOMONICA Practice Mode Engine & UI ---
+      function getCurrentPracticeSong() {
+        return PM_SONGS.find((s) => s.id === state.practiceSongId) || PM_SONGS[0] || null;
+      }
+
+      function fitPracticeKeyboardRanges() {
+        const song = getCurrentPracticeSong();
+        if (!song || !PM_ENGINE) return;
+        const rhFit = PM_ENGINE.computeKeyboardRange(song.rhRange[0], song.rhRange[1], 10, 22);
+        const lhFit = PM_ENGINE.computeKeyboardRange(song.lhRange[0], song.lhRange[1], 10, 22);
+
+        if (state.practiceHand === 'lh') {
+          state.upperOctave = lhFit.startOctave;
+          state.upperWhiteKeyCount = lhFit.whiteKeyCount;
+          state.lowerWhiteKeyCount = null;
+        } else if (state.practiceHand === 'rh') {
+          state.upperOctave = rhFit.startOctave;
+          state.upperWhiteKeyCount = rhFit.whiteKeyCount;
+          state.lowerWhiteKeyCount = null;
+        } else {
+          state.upperOctave = rhFit.startOctave;
+          state.upperWhiteKeyCount = rhFit.whiteKeyCount;
+          state.lowerOctave = lhFit.startOctave;
+          state.lowerWhiteKeyCount = lhFit.whiteKeyCount;
+        }
+      }
+
+      function rebuildPracticeSession(resetStep = true) {
+        const song = getCurrentPracticeSong();
+        if (!song || !PM_ENGINE) {
+          state.practiceSteps = [];
+          state.practiceStep = 0;
+          state.practiceSatisfied.clear();
+          return;
+        }
+        const validSection = (song.sections || []).some((sec) => sec.id === state.practiceSectionId);
+        if (!validSection) {
+          state.practiceSectionId = (song.sections && song.sections[0] && song.sections[0].id) || 'full';
+        }
+        const built = PM_ENGINE.buildPracticeSteps(song, state.practiceHand, state.practiceSectionId);
+        state.practiceSteps = built.steps;
+        if (resetStep || state.practiceStep > state.practiceSteps.length) {
+          state.practiceStep = 0;
+          state.practiceHits = 0;
+          state.practiceMisses = 0;
+        }
+        state.practiceSatisfied = new Set();
+      }
+
+      function updatePracticeGuideHighlight() {
+        document.querySelectorAll('.piano-keys .guide-rh, .piano-keys .guide-lh, .piano-keys .guide-satisfied').forEach((el) => {
+          el.classList.remove('guide-rh', 'guide-lh', 'guide-satisfied');
+        });
+        document.querySelectorAll('.piano-keys .pm-key-badge').forEach((el) => el.remove());
+
+        if (!state.practiceMode || state.practicePreviewing || !PM_ENGINE) return;
+        const step = state.practiceSteps[state.practiceStep];
+        if (!step) return;
+
+        const addKeyGuide = (containerSel, midi, handKey, label) => {
+          const keyEl = document.querySelector(`${containerSel} [data-midi="${midi}"]`);
+          if (!keyEl) return;
+          const isSatisfied = state.practiceSatisfied.has(midi);
+          keyEl.classList.add(isSatisfied ? 'guide-satisfied' : (handKey === 'rh' ? 'guide-rh' : 'guide-lh'));
+          const badge = document.createElement('span');
+          badge.className = `pm-key-badge ${handKey}`;
+          badge.textContent = isSatisfied
+            ? '✓'
+            : PM_ENGINE.formatKeyGuideBadge(midi, label, state.practiceShowFinger);
+          keyEl.appendChild(badge);
+        };
+
+        if (state.practiceHand === 'both') {
+          step.rhMidis.forEach((m) => addKeyGuide('#upperKeys', m, 'rh', step.guideMap[`rh:${m}`]));
+          step.lhMidis.forEach((m) => addKeyGuide('#lowerKeys', m, 'lh', step.guideMap[`lh:${m}`]));
+        } else if (state.practiceHand === 'rh') {
+          step.rhMidis.forEach((m) => addKeyGuide('#upperKeys', m, 'rh', step.guideMap[`rh:${m}`]));
+        } else {
+          step.lhMidis.forEach((m) => addKeyGuide('#upperKeys', m, 'lh', step.guideMap[`lh:${m}`]));
+        }
+      }
+
+      function formatStepPartText(events, showFinger) {
+        if (!events || !events.length || !PM_ENGINE) return '';
+        const parts = [];
+        events.forEach((ev) => {
+          if (ev.midis.length > 1) {
+            const label = ev.label && ev.label !== '화음' ? ev.label : `${PM_ENGINE.midiToKorean(ev.midis[0], false)}화음`;
+            parts.push(label);
+          } else {
+            const m = ev.midis[0];
+            parts.push(PM_ENGINE.formatKeyGuideBadge(m, ev.label, showFinger));
+          }
+        });
+        return parts.join('+');
+      }
+
+      function renderPracticeUI() {
+        const song = getCurrentPracticeSong();
+        if (!song) return;
+
+        document.getElementById('pmCurrentSongTitle').textContent = song.title;
+        document.getElementById('pmSongMetaPill').textContent = `${song.difficultyLabel} · ${song.timeSig[0]}/${song.timeSig[1]}`;
+
+        // Hand selector buttons
+        document.querySelectorAll('#pmHandSelector button').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.hand === state.practiceHand);
+        });
+
+        // Accompaniment button only meaningful in single-hand mode
+        const accBtn = document.getElementById('pmAccompanyBtn');
+        accBtn.style.display = state.practiceHand === 'both' ? 'none' : 'inline-flex';
+        accBtn.classList.toggle('active', state.practiceAccompany);
+
+        // Section dropdown
+        const secSel = document.getElementById('pmSectionSelect');
+        const sections = song.sections || [{ id: 'full', label: '전곡', startBeat: 0, endBeat: song.totalBeats }];
+        secSel.innerHTML = sections.map((sec) => `<option value="${sec.id}">${sec.label}</option>`).join('');
+        secSel.value = state.practiceSectionId;
+
+        // Tempo display
+        const effBpm = Math.round(song.bpm * (state.practiceTempoPct / 100));
+        document.getElementById('pmTempoResetBtn').textContent = `${state.practiceTempoPct}% · ${effBpm}`;
+
+        // Toggle buttons
+        document.getElementById('pmLoopBtn').classList.toggle('active', state.practiceLoop);
+        document.getElementById('pmFingerBtn').classList.toggle('active', state.practiceShowFinger);
+
+        // Progress bar
+        const total = state.practiceSteps.length;
+        const done = Math.min(state.practiceStep, total);
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        document.getElementById('pmProgressFill').style.width = `${pct}%`;
+        const accTotal = state.practiceHits + state.practiceMisses;
+        const accText = accTotal > 0 ? ` · ${Math.round((state.practiceHits / accTotal) * 100)}%` : '';
+        document.getElementById('pmProgressText').textContent = `${done} / ${total}${accText}`;
+
+        // Timeline chips
+        const strip = document.getElementById('pmTimelineStrip');
+        strip.innerHTML = state.practiceSteps.map((st, idx) => {
+          const cls = idx < state.practiceStep ? 'done' : (idx === state.practiceStep ? 'current' : '');
+          const rhTxt = formatStepPartText(st.rh, state.practiceShowFinger);
+          const lhTxt = formatStepPartText(st.lh, false);
+          return `<button type="button" class="pm-step-chip ${cls}" data-pm-step="${idx}">` +
+            (rhTxt ? `<span class="pm-chip-rh">${rhTxt}</span>` : '') +
+            (lhTxt ? `<span class="pm-chip-lh">${lhTxt}</span>` : '') +
+            `</button>`;
+        }).join('');
+
+        const activeChip = strip.querySelector('.pm-step-chip.current');
+        if (activeChip) {
+          activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+
+        // Teacher tip
+        const tips = Array.isArray(song.tips) && song.tips.length ? song.tips : ['반짝이는 건반을 따라 천천히 연습해 보세요.'];
+        const tipIdx = state.practiceTipIdx % tips.length;
+        document.getElementById('pmTipText').innerHTML = `<strong>💡 PIANO MONICA 팁</strong> ${tips[tipIdx]}`;
+        document.getElementById('pmTipCounter').textContent = `${tipIdx + 1}/${tips.length}`;
+
+        // Completion banner
+        const cheer = document.getElementById('pmCheerBanner');
+        if (total > 0 && state.practiceStep >= total && !state.practicePreviewing) {
+          const accPct = accTotal > 0 ? Math.round((state.practiceHits / accTotal) * 100) : 100;
+          document.getElementById('pmCheerText').textContent = `🎉 "${song.title}" 연습 완주! (정확도 ${accPct}%)`;
+          cheer.classList.add('show');
+        } else {
+          cheer.classList.remove('show');
+        }
+
+        updatePracticeGuideHighlight();
+      }
+
+      function handlePracticeNoteInput(midi) {
+        if (!PM_ENGINE || !state.practiceSteps.length) return;
+        const step = state.practiceSteps[state.practiceStep];
+        if (!step) return;
+
+        const res = PM_ENGINE.evaluatePracticeInput(step, state.practiceSatisfied, midi);
+        if (res.matched) {
+          state.practiceHits++;
+          if (res.stepCompleted) {
+            // Optional gentle accompaniment for single-hand mode
+            if (state.practiceHand !== 'both' && state.practiceAccompany && step.accompany && step.accompany.length) {
+              const song = getCurrentPracticeSong();
+              const msPerBeat = (60 / Math.max(30, (song ? song.bpm : 100) * (state.practiceTempoPct / 100))) * 1000;
+              step.accompany.forEach((accEv) => {
+                const delay = Math.max(0, Math.round((accEv.beat - step.beat) * msPerBeat));
+                const durMs = Math.max(120, Math.round(accEv.dur * msPerBeat * 0.85));
+                accEv.midis.forEach((m) => {
+                  const t1 = setTimeout(() => triggerNoteOn(m, 0.42, false), delay);
+                  const t2 = setTimeout(() => triggerNoteOff(m, false), delay + durMs);
+                  state.playbackTimers.push(t1, t2);
+                });
+              });
+            }
+
+            state.practiceStep++;
+            state.practiceSatisfied = new Set();
+
+            if (state.practiceStep >= state.practiceSteps.length) {
+              const song = getCurrentPracticeSong();
+              if (song && !state.practiceCompletedSongs.includes(song.id)) {
+                state.practiceCompletedSongs.push(song.id);
+                savePrefs();
+              }
+              if (state.practiceLoop) {
+                state.practiceStep = 0;
+                showToast('🔁 구간 처음부터 반복 연습!');
+              } else {
+                setTimeout(playKidsSuccessChime, 260);
+              }
+            }
+            renderPracticeUI();
+          } else {
+            updatePracticeGuideHighlight();
+          }
+        } else {
+          state.practiceMisses++;
+          const accTotal = state.practiceHits + state.practiceMisses;
+          const total = state.practiceSteps.length;
+          const done = Math.min(state.practiceStep, total);
+          document.getElementById('pmProgressText').textContent = `${done} / ${total} · ${Math.round((state.practiceHits / accTotal) * 100)}%`;
+        }
+      }
+
+      function startPracticePreview() {
+        const song = getCurrentPracticeSong();
+        if (!song || !PM_ENGINE) return;
+        stopPlayback();
+        ensureAudio();
+
+        const plan = PM_ENGINE.buildPlaybackEvents(song, state.practiceHand, state.practiceSectionId, state.practiceTempoPct);
+        if (!plan.events.length) {
+          showToast('선택한 구간에 재생할 음표가 없습니다');
+          return;
+        }
+
+        state.isPlayingBack = true;
+        state.practicePreviewing = true;
+        const pmPrevBtn = document.getElementById('pmPreviewBtn');
+        pmPrevBtn.classList.add('playing');
+        pmPrevBtn.textContent = '■ 정지';
+        updatePracticeGuideHighlight();
+        showToast(`미리듣기: ${song.title} (${plan.effectiveBpm} BPM)`);
+
+        plan.events.forEach((ev) => {
+          state.playbackTimers.push(setTimeout(() => triggerNoteOn(ev.midi, ev.vel, false), ev.startMs));
+          state.playbackTimers.push(setTimeout(() => triggerNoteOff(ev.midi, false), ev.startMs + ev.durMs));
+        });
+
+        // Sync timeline chip highlight during preview
+        const bounds = PM_ENGINE.getSectionBounds(song, state.practiceSectionId);
+        state.practiceSteps.forEach((st, idx) => {
+          const ms = Math.max(0, Math.round((st.beat - bounds.startBeat) * plan.msPerBeat));
+          state.playbackTimers.push(setTimeout(() => {
+            if (!state.practicePreviewing) return;
+            state.practiceStep = idx;
+            const total = state.practiceSteps.length;
+            document.getElementById('pmProgressFill').style.width = `${Math.round(((idx + 1) / Math.max(1, total)) * 100)}%`;
+            document.getElementById('pmProgressText').textContent = `${idx + 1} / ${total}`;
+            const strip = document.getElementById('pmTimelineStrip');
+            strip.querySelectorAll('.pm-step-chip').forEach((chip, cIdx) => {
+              chip.classList.toggle('done', cIdx < idx);
+              chip.classList.toggle('current', cIdx === idx);
+            });
+            const activeChip = strip.querySelector('.pm-step-chip.current');
+            if (activeChip) activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }, ms));
+        });
+
+        state.playbackTimers.push(setTimeout(() => {
+          if (state.practiceLoop && state.practiceMode) {
+            startPracticePreview();
+          } else {
+            stopPlayback();
+            state.practiceStep = 0;
+            renderPracticeUI();
+          }
+        }, plan.totalMs + 350));
+      }
+
+      function selectPracticeSong(songId) {
+        const song = PM_SONGS.find((s) => s.id === songId);
+        if (!song) return;
+        stopPlayback();
+        state.practiceSongId = song.id;
+        state.practiceSectionId = (song.sections && song.sections[0] && song.sections[0].id) || 'full';
+        state.practiceStep = 0;
+        state.practiceTipIdx = 0;
+        if (song.voice && song.voice !== state.voice) {
+          state.voice = song.voice;
+          voiceSelect.value = song.voice;
+        }
+        savePrefs();
+        if (state.practiceMode) {
+          applyLayoutMode();
+        }
+        showToast(`곡 선택: ${song.title}`);
+      }
+
+      // Song Library Modal rendering
+      const pmLibraryModal = document.getElementById('pmLibraryModal');
+
+      function renderPracticeLibraryModal() {
+        const pillsEl = document.getElementById('pmCategoryPills');
+        const gridEl = document.getElementById('pmSongGrid');
+        const subEl = document.getElementById('pmLibrarySubtitle');
+        if (!PM_ENGINE) return;
+
+        const counts = { all: PM_SONGS.length };
+        PM_SONGS.forEach((s) => { counts[s.category] = (counts[s.category] || 0) + 1; });
+
+        pillsEl.innerHTML = PM_CATEGORIES.map((cat) => {
+          const active = state.practiceCategory === cat.id ? 'active' : '';
+          const cnt = counts[cat.id] || 0;
+          return `<button type="button" class="pm-cat-pill ${active}" data-pm-cat="${cat.id}">${cat.icon} ${cat.label} (${cnt})</button>`;
+        }).join('');
+
+        const filtered = PM_ENGINE.filterSongs(PM_SONGS, state.practiceCategory, state.practiceSearch);
+        subEl.textContent = `오프라인 ${PM_SONGS.length}곡 중 ${filtered.length}곡 표시 · 완주 ${state.practiceCompletedSongs.length}곡`;
+
+        if (!filtered.length) {
+          gridEl.innerHTML = '<div style="grid-column:1/-1; padding:24px; text-align:center; color:var(--text-secondary); font-size:13px;">검색 조건에 맞는 곡이 없습니다.</div>';
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map((song) => {
+          const isSel = song.id === state.practiceSongId;
+          const isDone = state.practiceCompletedSongs.includes(song.id);
+          const stars = '★'.repeat(song.difficulty || 1) + '☆'.repeat(Math.max(0, 3 - (song.difficulty || 1)));
+          return `<button type="button" class="pm-song-card ${isSel ? 'selected' : ''}" data-pm-song="${song.id}">` +
+            `<div class="pm-song-card-top"><span>${song.code} · ${song.categoryLabel}</span><span>${stars} · ${song.bpm} BPM</span></div>` +
+            `<div class="pm-song-card-title">${song.title}</div>` +
+            `<div class="pm-song-card-sub"><span>${song.composer} · ${song.keySig}</span>` +
+            (isDone ? `<span class="pm-done-tag">✓ 완주</span>` : `<span>${song.difficultyLabel}</span>`) +
+            `</div></button>`;
+        }).join('');
+      }
+
+      document.getElementById('pmOpenLibraryBtn').addEventListener('click', () => {
+        renderPracticeLibraryModal();
+        pmLibraryModal.classList.add('open');
+      });
+      document.getElementById('pmCloseLibraryBtn').addEventListener('click', () => pmLibraryModal.classList.remove('open'));
+      pmLibraryModal.addEventListener('click', (e) => {
+        if (e.target === pmLibraryModal) pmLibraryModal.classList.remove('open');
+      });
+
+      document.getElementById('pmCategoryPills').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-pm-cat]');
+        if (!pill) return;
+        state.practiceCategory = pill.dataset.pmCat;
+        savePrefs();
+        renderPracticeLibraryModal();
+      });
+
+      document.getElementById('pmSongSearch').addEventListener('input', (e) => {
+        state.practiceSearch = e.target.value;
+        renderPracticeLibraryModal();
+      });
+
+      document.getElementById('pmSongGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-pm-song]');
+        if (!card) return;
+        pmLibraryModal.classList.remove('open');
+        selectPracticeSong(card.dataset.pmSong);
+      });
+
+      function stepPracticeSongIndex(delta) {
+        if (!PM_SONGS.length || !PM_ENGINE) return;
+        const pool = PM_ENGINE.filterSongs(PM_SONGS, state.practiceCategory, '');
+        const list = pool.length ? pool : PM_SONGS;
+        const idx = Math.max(0, list.findIndex((s) => s.id === state.practiceSongId));
+        const next = list[(idx + delta + list.length) % list.length];
+        if (next) selectPracticeSong(next.id);
+      }
+
+      document.getElementById('pmPrevSongBtn').addEventListener('click', () => stepPracticeSongIndex(-1));
+      document.getElementById('pmNextSongBtn').addEventListener('click', () => stepPracticeSongIndex(1));
+      document.getElementById('pmNextAfterWinBtn').addEventListener('click', () => stepPracticeSongIndex(1));
+
+      document.getElementById('pmHandSelector').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-hand]');
+        if (!btn) return;
+        stopPlayback();
+        state.practiceHand = btn.dataset.hand;
+        state.practiceStep = 0;
+        savePrefs();
+        applyLayoutMode();
+      });
+
+      document.getElementById('pmSectionSelect').addEventListener('change', (e) => {
+        stopPlayback();
+        state.practiceSectionId = e.target.value;
+        state.practiceStep = 0;
+        savePrefs();
+        rebuildPracticeSession(true);
+        renderPracticeUI();
+      });
+
+      document.getElementById('pmTempoDownBtn').addEventListener('click', () => {
+        state.practiceTempoPct = Math.max(50, state.practiceTempoPct - 5);
+        savePrefs();
+        renderPracticeUI();
+      });
+      document.getElementById('pmTempoUpBtn').addEventListener('click', () => {
+        state.practiceTempoPct = Math.min(125, state.practiceTempoPct + 5);
+        savePrefs();
+        renderPracticeUI();
+      });
+      document.getElementById('pmTempoResetBtn').addEventListener('click', () => {
+        state.practiceTempoPct = 100;
+        savePrefs();
+        renderPracticeUI();
+        showToast('원곡 템포(100%)로 복원했습니다');
+      });
+
+      document.getElementById('pmPreviewBtn').addEventListener('click', () => {
+        if (state.practicePreviewing) {
+          stopPlayback();
+          showToast('미리듣기를 정지했습니다');
+        } else {
+          startPracticePreview();
+        }
+      });
+
+      document.getElementById('pmLoopBtn').addEventListener('click', () => {
+        state.practiceLoop = !state.practiceLoop;
+        savePrefs();
+        renderPracticeUI();
+        showToast(state.practiceLoop ? '🔁 현재 구간 반복 ON' : '구간 반복 OFF');
+      });
+
+      document.getElementById('pmFingerBtn').addEventListener('click', () => {
+        state.practiceShowFinger = !state.practiceShowFinger;
+        savePrefs();
+        renderPracticeUI();
+      });
+
+      document.getElementById('pmAccompanyBtn').addEventListener('click', () => {
+        state.practiceAccompany = !state.practiceAccompany;
+        savePrefs();
+        renderPracticeUI();
+        showToast(state.practiceAccompany ? '한손 연습 시 반대손 자동 반주 ON' : '반대손 자동 반주 OFF');
+      });
+
+      const restartPractice = () => {
+        stopPlayback();
+        state.practiceStep = 0;
+        state.practiceHits = 0;
+        state.practiceMisses = 0;
+        state.practiceSatisfied = new Set();
+        renderPracticeUI();
+        showToast('처음부터 다시 연습해요!');
+      };
+      document.getElementById('pmRestartBtn').addEventListener('click', restartPractice);
+      document.getElementById('pmPracticeAgainBtn').addEventListener('click', restartPractice);
+
+      document.getElementById('pmTimelineStrip').addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-pm-step]');
+        if (!chip) return;
+        stopPlayback();
+        state.practiceStep = Number(chip.dataset.pmStep) || 0;
+        state.practiceSatisfied = new Set();
+        renderPracticeUI();
+      });
+
+      document.getElementById('pmTipBar').addEventListener('click', () => {
+        state.practiceTipIdx++;
+        renderPracticeUI();
       });
 
       // --- Real-time Waveform Visualizer ---
