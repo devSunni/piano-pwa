@@ -10,7 +10,7 @@
 ## 구성
 - `index.html`: 피아노 앱 전체(HTML + CSS + JS, PIANO MONICA 따라치기 연습 모드 포함)
 - `practice-engine.js`: 따라치기 스텝 그룹핑, 건반 음역대 자동 맞춤, 미리듣기 스케줄러
-- `data/pianomonica-songs.js`: PIANO MONICA 오프라인 연습 곡 데이터셋 (23곡)
+- `data/pianomonica-songs.js`: PIANO MONICA 오프라인 연습 곡 데이터셋 (퍼블릭 도메인 22곡)
 - `scripts/extract-pianomonica-songs.py`: PIANO MONICA 커리큘럼/MIDI → 경량 연습 곡 변환 스크립트
 - `tests/`: Node.js 자동화 단위·무결성 테스트 (`node --test tests/*.test.js`)
 - `manifest.webmanifest`: PWA 매니페스트

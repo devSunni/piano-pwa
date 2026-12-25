@@ -174,7 +174,7 @@ def load_py_module(name: str, file_path: str):
     return mod
 
 
-def extract_from_pianomonica(pm_dir: str) -> List[Dict[str, Any]]:
+def extract_from_pianomonica(pm_dir: str, include_ballad: bool = False) -> List[Dict[str, Any]]:
     scripts_dir = os.path.join(pm_dir, "scripts")
     if not os.path.isdir(scripts_dir):
         raise FileNotFoundError(f"PIANOMONICA scripts directory not found: {scripts_dir}")
@@ -189,7 +189,7 @@ def extract_from_pianomonica(pm_dir: str) -> List[Dict[str, Any]]:
     cb = load_py_module("pm_carol_batch", os.path.join(scripts_dir, "build-carol-batch.py"))
     ac1 = load_py_module("pm_ac01", os.path.join(scripts_dir, "build-adult-classic-curriculum.py"))
     ac2 = load_py_module("pm_ac02", os.path.join(scripts_dir, "build-ac02-canon.py"))
-    kb1 = load_py_module("pm_kb01", os.path.join(scripts_dir, "build-kb01-snow-flower.py"))
+    kb1 = load_py_module("pm_kb01", os.path.join(scripts_dir, "build-kb01-snow-flower.py")) if include_ballad else None
     e1 = load_py_module("pm_easy1", os.path.join(scripts_dir, "build-easy-concours-shorts.py"))
     e2 = load_py_module("pm_easy2", os.path.join(scripts_dir, "build-easy-concours-shorts-v2.py"))
     e3 = load_py_module("pm_easy3", os.path.join(scripts_dir, "build-easy-concours-shorts-v3.py"))
@@ -257,7 +257,7 @@ def extract_from_pianomonica(pm_dir: str) -> List[Dict[str, Any]]:
             "time_sig": [2, 4],
         },
         "XM_05": {
-            "title": "Deck the Halls (크리스마스 행진 캐롤 · 파라랄라라)",
+            "title": "Deck the Halls (크리스마스 캐롤)",
             "composer": "Traditional Welsh Carol",
             "difficulty": 2,
             "difficulty_label": "초급 · C장조",
@@ -315,10 +315,11 @@ def extract_from_pianomonica(pm_dir: str) -> List[Dict[str, Any]]:
         sections = [{"id": "full", "label": "전곡", "startBeat": 0, "endBeat": total_b}]
         killer_span = find_subseq_span(cfg["full_rh"], cfg.get("killer_rh", []))
         if killer_span and (killer_span[0] > 0 or killer_span[1] < total_b):
+            killer_label = (cfg.get("killer_name") or "집중 구간").replace("파라랄라라 ", "").replace("파라랄라라", "").strip()
             sections.append(
                 {
                     "id": "killer",
-                    "label": f"핵심 ({cfg.get('killer_name', '집중 구간')})",
+                    "label": f"핵심 ({killer_label})",
                     "startBeat": killer_span[0],
                     "endBeat": killer_span[1],
                 }
@@ -405,35 +406,37 @@ def extract_from_pianomonica(pm_dir: str) -> List[Dict[str, Any]]:
     )
 
     # ------------------------------------------------------------------
-    # 3. Emotional Ballad / OST (KB_01)
+    # 3. Optional Emotional Ballad / OST (opt-in via --include-ballad;
+    #    excluded from public GitHub Pages default for 100% Public Domain safety)
     # ------------------------------------------------------------------
-    kb01_cfg = kb1.get_kb01_config()
-    rh_kb1, b_kb1, _ = pattern_to_events(kb01_cfg["full_rh"])
-    lh_kb1, _, _ = pattern_to_events(kb01_cfg["full_lh"])
-    songs.append(
-        make_song_record(
-            song_id="KB_01",
-            category="ballad",
-            title="Snow Flower (눈의 꽃 · 박효신 / C장조 편곡)",
-            composer="Ryoki Matsumoto / PIANO MONICA Arr.",
-            difficulty=2,
-            difficulty_label="성인 초급 · C장조",
-            key_sig="C Major",
-            time_sig=[4, 4],
-            bpm=kb01_cfg["bpm"],
-            voice="grand",
-            rh_events=rh_kb1,
-            lh_events=lh_kb1,
-            total_beats=b_kb1,
-            sections=[
-                {"id": "full", "label": "전곡 (인트로+1절+후렴)", "startBeat": 0, "endBeat": b_kb1},
-                {"id": "intro", "label": "인트로 (4마디)", "startBeat": 0, "endBeat": 16},
-                {"id": "killer", "label": "핵심 (후렴 하이라이트)", "startBeat": 48, "endBeat": 80},
-            ],
-            tips=[desc for _, desc in kb01_cfg.get("briefing_points", [])[:3]],
-            source_ref="scripts/build-kb01-snow-flower.py (KB_01_Snow_Flower_C_Major.mid)",
+    if include_ballad and kb1 is not None:
+        kb01_cfg = kb1.get_kb01_config()
+        rh_kb1, b_kb1, _ = pattern_to_events(kb01_cfg["full_rh"])
+        lh_kb1, _, _ = pattern_to_events(kb01_cfg["full_lh"])
+        songs.append(
+            make_song_record(
+                song_id="KB_01",
+                category="ballad",
+                title="Snow Flower (눈의 꽃 · 박효신 / C장조 편곡)",
+                composer="Ryoki Matsumoto / PIANO MONICA Arr.",
+                difficulty=2,
+                difficulty_label="성인 초급 · C장조",
+                key_sig="C Major",
+                time_sig=[4, 4],
+                bpm=kb01_cfg["bpm"],
+                voice="grand",
+                rh_events=rh_kb1,
+                lh_events=lh_kb1,
+                total_beats=b_kb1,
+                sections=[
+                    {"id": "full", "label": "전곡 (인트로+1절+후렴)", "startBeat": 0, "endBeat": b_kb1},
+                    {"id": "intro", "label": "인트로 (4마디)", "startBeat": 0, "endBeat": 16},
+                    {"id": "killer", "label": "핵심 (후렴 하이라이트)", "startBeat": 48, "endBeat": 80},
+                ],
+                tips=[desc for _, desc in kb01_cfg.get("briefing_points", [])[:3]],
+                source_ref="scripts/build-kb01-snow-flower.py (KB_01_Snow_Flower_C_Major.mid)",
+            )
         )
-    )
 
     # ------------------------------------------------------------------
     # 4. Elementary Concours Curriculum (EL_01 ~ EL_10)
@@ -741,6 +744,9 @@ def write_js_dataset(songs: List[Dict[str, Any]], out_path: str) -> None:
                 for m in midis:
                     assert 21 <= int(m) <= 108, f"Out-of-range MIDI {m} in {s['id']}"
 
+    used_cats = {s["category"] for s in songs}
+    active_categories = [c for c in CATEGORIES if c["id"] == "all" or c["id"] in used_cats]
+
     header = (
         "/* Auto-generated by scripts/extract-pianomonica-songs.py — DO NOT EDIT MANUALLY.\n"
         " * Source: PIANO MONICA (devSunni/piano-monica) pedagogical piano curriculum.\n"
@@ -749,7 +755,7 @@ def write_js_dataset(songs: List[Dict[str, Any]], out_path: str) -> None:
         "(function (root) {\n"
         "  'use strict';\n"
     )
-    cats_json = json.dumps(CATEGORIES, ensure_ascii=False, indent=2)
+    cats_json = json.dumps(active_categories, ensure_ascii=False, indent=2)
     songs_json = json.dumps(songs, ensure_ascii=False, separators=(",", ":"))
     footer = (
         f"  const PIANOMONICA_CATEGORIES = {cats_json};\n"
@@ -785,6 +791,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Extract PIANOMONICA songs for piano-pwa")
     parser.add_argument("--pianomonica-dir", default=DEFAULT_PIANOMONICA_DIR)
     parser.add_argument("--out", default=DEFAULT_OUT_PATH)
+    parser.add_argument(
+        "--include-ballad",
+        action="store_true",
+        help="Opt-in: include non-public-domain ballad arrangements (e.g. KB_01)",
+    )
     parser.add_argument("--add-midi", default="", help="Optional standalone .mid file to append/update")
     parser.add_argument("--id", default="", help="Song ID when using --add-midi (e.g. AC_03)")
     parser.add_argument("--title", default="", help="Song title: 'English Title (한국어 설명)'")
@@ -823,7 +834,7 @@ def main() -> None:
         print(f"Added/updated {args.id} from {args.add_midi} -> {args.out} ({len(songs)} songs total)")
         return
 
-    songs = extract_from_pianomonica(args.pianomonica_dir)
+    songs = extract_from_pianomonica(args.pianomonica_dir, include_ballad=args.include_ballad)
     write_js_dataset(songs, args.out)
     size_kb = os.path.getsize(args.out) / 1024.0
     print(f"Generated {args.out}: {len(songs)} songs ({size_kb:.1f} KB)")

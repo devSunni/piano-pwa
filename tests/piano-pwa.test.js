@@ -75,8 +75,9 @@ test('Service Worker precache assets exist and include PIANOMONICA practice modu
 });
 
 test('PIANOMONICA song dataset completeness, schema, and title conventions', () => {
-  assert.ok(Array.isArray(PIANOMONICA_CATEGORIES) && PIANOMONICA_CATEGORIES.length >= 5);
-  assert.ok(Array.isArray(PIANOMONICA_SONGS) && PIANOMONICA_SONGS.length >= 23);
+  assert.ok(Array.isArray(PIANOMONICA_CATEGORIES) && PIANOMONICA_CATEGORIES.length === 4);
+  assert.ok(Array.isArray(PIANOMONICA_SONGS) && PIANOMONICA_SONGS.length === 22);
+  assert.ok(!PIANOMONICA_CATEGORIES.some((c) => c.id === 'ballad'), 'Empty ballad category should not appear in public dataset');
 
   const ids = new Set();
   const byCat = {};
@@ -87,6 +88,7 @@ test('PIANOMONICA song dataset completeness, schema, and title conventions', () 
 
     // English title + Korean explanation in parentheses: "English Title (한국어 설명)"
     assert.match(song.title, /[A-Za-z].*\([가-힣0-9A-Za-z\s·/.,#-]+\)$/, `Title must follow 'English (한국어 설명)': ${song.title}`);
+    assert.ok(!song.title.includes('파라랄라라'), `Forbidden transliteration found in title: ${song.title}`);
     assert.ok(song.bpm >= 40 && song.bpm <= 220, `Out-of-range BPM in ${song.id}`);
     assert.ok(song.totalBeats > 0, `Invalid totalBeats in ${song.id}`);
     assert.ok(Array.isArray(song.rh) && song.rh.length > 0, `Empty RH in ${song.id}`);
@@ -109,9 +111,12 @@ test('PIANOMONICA song dataset completeness, schema, and title conventions', () 
   }
 
   assert.equal(byCat.carol, 10, 'Expected 10 Christmas carols (XM_01..XM_10)');
-  assert.ok(byCat.classic >= 2, 'Expected at least 2 Adult Classics (AC_01..AC_02)');
-  assert.ok(byCat.ballad >= 1, 'Expected at least 1 Emotional Ballad (KB_01)');
-  assert.ok(byCat.elementary >= 10, 'Expected at least 10 Elementary Concours pieces');
+  assert.equal(byCat.classic, 2, 'Expected 2 Adult Classics (AC_01..AC_02)');
+  assert.equal(byCat.elementary, 10, 'Expected 10 Elementary Concours pieces');
+  assert.ok(!ids.has('KB_01'), 'KB_01 must be excluded from public GitHub Pages release');
+
+  const xm05 = PIANOMONICA_SONGS.find((s) => s.id === 'XM_05');
+  assert.equal(xm05.title, 'Deck the Halls (크리스마스 캐롤)');
 });
 
 test('Keyboard auto-fit covers 100% of required notes for every song in all hand modes', () => {
@@ -171,6 +176,6 @@ test('Wait-for-note chord evaluation, playback tempo scaling, and search/filter 
 
   // Category & search filter
   assert.equal(engine.filterSongs(PIANOMONICA_SONGS, 'carol', '').length, 10);
-  assert.ok(engine.filterSongs(PIANOMONICA_SONGS, 'all', '눈의 꽃').some((x) => x.id === 'KB_01'));
+  assert.ok(engine.filterSongs(PIANOMONICA_SONGS, 'all', '엘리제').some((x) => x.id === 'EL_01'));
   assert.ok(engine.filterSongs(PIANOMONICA_SONGS, 'classic', 'canon').some((x) => x.id === 'AC_02'));
 });
