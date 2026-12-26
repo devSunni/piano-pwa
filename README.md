@@ -8,7 +8,8 @@
 - **PC Chrome / Edge**: 주소창 오른쪽 설치 아이콘 클릭
 
 ## 구성
-- `index.html`: 피아노 앱 전체(HTML + CSS + JS, PIANO MONICA 따라치기 연습 모드 포함)
+- `index.html`: 스튜디오 피아노 앱 전체(HTML + CSS + JS, PIANO MONICA 따라치기 연습 모드 포함)
+- `audio-engine.js`: 클릭/클리핑 방지 Web Audio DSP 엔진(독립 릴리즈 게인, 댐핑 리버브, 보이스 스틸링, 마스터 리미터·소프트 클리퍼)
 - `practice-engine.js`: 따라치기 스텝 그룹핑, 건반 음역대 자동 맞춤, 미리듣기 스케줄러
 - `data/pianomonica-songs.js`: PIANO MONICA 오프라인 연습 곡 데이터셋 (퍼블릭 도메인 22곡)
 - `scripts/extract-pianomonica-songs.py`: PIANO MONICA 커리큘럼/MIDI → 경량 연습 곡 변환 스크립트

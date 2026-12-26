@@ -1,9 +1,10 @@
 // 캐시 버전: index.html 등을 수정했다면 숫자를 올려서 배포하세요.
-const VERSION = "piano-pwa-v5";
+const VERSION = "piano-pwa-v6";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./audio-engine.js",
   "./data/pianomonica-songs.js",
   "./practice-engine.js",
   "./icons/icon.svg",

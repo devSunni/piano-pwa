@@ -86,7 +86,9 @@
       overflow: hidden;
       background-color: var(--bg-base);
       color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
@@ -123,7 +125,9 @@
       justify-content: space-between;
       gap: 10px;
       padding: 8px 14px;
-      background: rgba(19, 23, 32, 0.92);
+      background: rgba(19, 23, 32, 0.86);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
       flex-shrink: 0;
       z-index: 20;
@@ -1037,247 +1041,9 @@
       color: var(--text-secondary);
     }
 
-    /* Kids Learning Mode Styles */
-    .mode-btn.kids-btn {
-      color: #fde047;
-    }
-
-    .mode-btn.kids-btn.active {
-      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(236, 72, 153, 0.45);
-    }
-
-    .kids-panel {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      padding: 10px 14px;
-      background: linear-gradient(135deg, #1b1630 0%, #152238 55%, #162926 100%);
-      border-bottom: 1px solid rgba(250, 204, 21, 0.25);
-      flex-shrink: 0;
-    }
-
-    .app-shell.kids-active .kids-panel {
-      display: flex;
-    }
-
-    .app-shell.kids-active .studio-deck,
-    .app-shell.kids-active .flex-stage,
-    .app-shell.kids-active .flex-hinge-indicator,
-    .app-shell.kids-active #lowerRowWrapper {
-      display: none !important;
-    }
-
-    .kids-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .kids-song-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .kids-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(250, 204, 21, 0.16);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #fde047;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .kids-progress-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .kids-progress-bar {
-      width: 110px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-
-    .kids-progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #facc15 0%, #34d399 100%);
-      border-radius: 999px;
-      transition: width 0.2s ease;
-    }
-
-    .kids-star-score {
-      font-size: 13px;
-      font-weight: 800;
-      color: #fde047;
-    }
-
-    .kids-guide-strip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(9, 12, 20, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 8px 12px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .kids-guide-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .kids-note-chip {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-width: 44px;
-      padding: 5px 8px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 2px solid transparent;
-      transition: all 0.18s ease;
-      flex-shrink: 0;
-    }
-
-    .kids-note-chip .chip-solfege {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.1;
-    }
-
-    .kids-note-chip .chip-lyric {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .kids-note-chip.done {
-      opacity: 0.42;
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
-    .kids-note-chip.current {
-      background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%);
-      border-color: #fef08a;
-      transform: scale(1.1);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.5);
-    }
-
-    .kids-note-chip.current .chip-solfege,
-    .kids-note-chip.current .chip-lyric {
-      color: #ffffff;
-    }
-
-    .kids-cheer-banner {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.25) 0%, rgba(250, 204, 21, 0.25) 100%);
-      border: 1px solid #34d399;
-      color: #ecfdf5;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .kids-cheer-banner.show {
-      display: flex;
-    }
-
-    /* Rainbow Do-Re-Mi Key Styling in Kids Mode */
-    .app-shell.kids-active .white-key {
-      padding-bottom: 14px;
-      border-bottom-width: 10px;
-      border-bottom-style: solid;
-    }
-
-    .app-shell.kids-active .white-key[data-pc="0"] { border-bottom-color: #ef4444; }
-    .app-shell.kids-active .white-key[data-pc="2"] { border-bottom-color: #f97316; }
-    .app-shell.kids-active .white-key[data-pc="4"] { border-bottom-color: #eab308; }
-    .app-shell.kids-active .white-key[data-pc="5"] { border-bottom-color: #22c55e; }
-    .app-shell.kids-active .white-key[data-pc="7"] { border-bottom-color: #06b6d4; }
-    .app-shell.kids-active .white-key[data-pc="9"] { border-bottom-color: #3b82f6; }
-    .app-shell.kids-active .white-key[data-pc="11"] { border-bottom-color: #a855f7; }
-
-    .app-shell.kids-active .white-key .key-label {
-      font-size: clamp(18px, 3vw, 28px);
-      font-weight: 900;
-      color: #0f172a;
-      background: rgba(255, 255, 255, 0.85);
-      padding: 4px 10px;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
-    }
-
-    .app-shell.kids-active .white-key .pc-hint {
-      display: none;
-    }
-
-    .app-shell.kids-active .black-key .key-label {
-      font-size: 11px;
-      color: #e2e8f0;
-    }
-
-    /* Target Next Key Guide Highlight */
-    .white-key.guide-target {
-      background: linear-gradient(180deg, #fef9c3 0%, #fde047 65%, #facc15 100%) !important;
-      box-shadow: inset 0 -6px 0 rgba(202, 138, 4, 0.45), 0 0 22px rgba(250, 204, 21, 0.85) !important;
-      animation: kidsKeyPulse 0.9s ease-in-out infinite;
-    }
-
-    .black-key.guide-target {
-      background: linear-gradient(180deg, #ec4899 0%, #db2777 100%) !important;
-      box-shadow: 0 0 18px rgba(236, 72, 153, 0.9) !important;
-      animation: kidsKeyPulse 0.9s ease-in-out infinite;
-    }
-
-    .guide-star {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #ef4444;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      pointer-events: none;
-      box-shadow: 0 3px 10px rgba(239, 68, 68, 0.55);
-      animation: kidsBounce 0.75s ease-in-out infinite;
-      z-index: 8;
-    }
-
-    @keyframes kidsKeyPulse {
+    @keyframes guideKeyPulse {
       0%, 100% { filter: brightness(1); }
       50% { filter: brightness(1.12); }
-    }
-
-    @keyframes kidsBounce {
-      0%, 100% { transform: translateX(-50%) translateY(0); }
-      50% { transform: translateX(-50%) translateY(-5px); }
     }
 
     /* PIANOMONICA Practice Mode Styles */
@@ -1307,8 +1073,7 @@
 
     .app-shell.practice-active .studio-deck,
     .app-shell.practice-active .flex-stage,
-    .app-shell.practice-active .flex-hinge-indicator,
-    .app-shell.practice-active .kids-panel {
+    .app-shell.practice-active .flex-hinge-indicator {
       display: none !important;
     }
 
@@ -1591,25 +1356,25 @@
     .white-key.guide-rh {
       background: linear-gradient(180deg, #fef3c7 0%, #fde047 62%, #f59e0b 100%) !important;
       box-shadow: inset 0 -5px 0 rgba(180, 83, 9, 0.45), 0 0 20px rgba(245, 158, 11, 0.8) !important;
-      animation: kidsKeyPulse 0.9s ease-in-out infinite;
+      animation: guideKeyPulse 0.9s ease-in-out infinite;
     }
 
     .black-key.guide-rh {
       background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%) !important;
       box-shadow: 0 0 18px rgba(245, 158, 11, 0.9) !important;
-      animation: kidsKeyPulse 0.9s ease-in-out infinite;
+      animation: guideKeyPulse 0.9s ease-in-out infinite;
     }
 
     .white-key.guide-lh {
       background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 62%, #0284c7 100%) !important;
       box-shadow: inset 0 -5px 0 rgba(3, 105, 161, 0.45), 0 0 20px rgba(56, 189, 248, 0.8) !important;
-      animation: kidsKeyPulse 0.9s ease-in-out infinite;
+      animation: guideKeyPulse 0.9s ease-in-out infinite;
     }
 
     .black-key.guide-lh {
       background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%) !important;
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.9) !important;
-      animation: kidsKeyPulse 0.9s ease-in-out infinite;
+      animation: guideKeyPulse 0.9s ease-in-out infinite;
     }
 
     .white-key.guide-satisfied,
@@ -1832,8 +1597,7 @@
         <button type="button" class="mode-btn active" data-mode="auto" id="modeAutoBtn">자동</button>
         <button type="button" class="mode-btn" data-mode="dual" id="modeDualBtn">2단 양손</button>
         <button type="button" class="mode-btn" data-mode="single" id="modeSingleBtn">1단 와이드</button>
-        <button type="button" class="mode-btn kids-btn" data-mode="kids" id="modeKidsBtn">★ 어린이 배우기</button>
-        <button type="button" class="mode-btn pm-btn" data-mode="practice" id="modePracticeBtn">🎹 모니카 연습</button>
+        <button type="button" class="mode-btn pm-btn" data-mode="practice" id="modePracticeBtn">모니카 연습</button>
       </nav>
 
       <div class="quick-actions">
@@ -1855,42 +1619,6 @@
         </button>
       </div>
     </header>
-
-    <!-- Kids Learning Mode Panel -->
-    <section class="kids-panel" id="kidsPanel" aria-label="어린이 피아노 배우기 패널">
-      <div class="kids-top-row">
-        <div class="kids-song-group">
-          <span class="kids-badge">🎵 도레미 따라 치기</span>
-          <select id="kidsSongSelect" class="select-input" aria-label="동요 선택">
-            <option value="twinkle">반짝반짝 작은 별</option>
-            <option value="schoolbell">학교종이 땡땡땡</option>
-            <option value="butterfly">나비야</option>
-            <option value="airplane">비행기</option>
-            <option value="bears">곰 세 마리</option>
-            <option value="rabbit">산토끼</option>
-            <option value="birthday">생일 축하합니다</option>
-            <option value="jingle">징글벨</option>
-            <option value="free">자유 연주 (무지개 도레미)</option>
-          </select>
-          <button type="button" class="icon-btn" id="kidsPreviewBtn">▶ 미리 듣기</button>
-          <button type="button" class="icon-btn" id="kidsRestartBtn">↺ 처음부터</button>
-        </div>
-
-        <div class="kids-progress-wrap">
-          <div class="kids-progress-bar">
-            <div class="kids-progress-fill" id="kidsProgressFill"></div>
-          </div>
-          <span class="kids-star-score" id="kidsStarScore">⭐ 0 / 14</span>
-        </div>
-      </div>
-
-      <div class="kids-guide-strip" id="kidsGuideStrip"></div>
-
-      <div class="kids-cheer-banner" id="kidsCheerBanner">
-        <span id="kidsCheerText">🎉 와! 곡을 끝까지 연주했어요! 참 잘했어요!</span>
-        <button type="button" class="icon-btn active" id="kidsPlayAgainBtn">다시 치기</button>
-      </div>
-    </section>
 
     <!-- PIANOMONICA Practice Mode Panel -->
     <section class="practice-panel" id="practicePanel" aria-label="피아노모니카 곡 연습 패널">
@@ -2177,6 +1905,7 @@
 
   <script src="./data/pianomonica-songs.js"></script>
   <script src="./practice-engine.js"></script>
+  <script src="./audio-engine.js"></script>
   <script>
     (() => {
       'use strict';
@@ -2212,9 +1941,10 @@
       const PM_ENGINE = window.PianoPracticeEngine || null;
 
       // --- App State ---
+      const ALLOWED_MODES = ['auto', 'dual', 'flex', 'single', 'practice'];
       const state = {
-        mode: 'kids',          // 'auto' | 'dual' | 'flex' | 'single' | 'kids' | 'practice'
-        resolvedLayout: 'single',
+        mode: 'auto',          // 'auto' | 'dual' | 'flex' | 'single' | 'practice'
+        resolvedLayout: 'dual',
         voice: 'grand',        // 'grand' | 'epiano' | 'bright' | 'pad' | 'musicbox'
         reverbMix: 0.32,
         masterVolume: 0.80,
@@ -2227,7 +1957,7 @@
         sustainLock: false,
         glissando: true,
         velocitySensitive: true,
-        labelMode: 'ko',       // 'en' | 'ko' | 'off'
+        labelMode: 'en',       // 'en' | 'ko' | 'off'
         metroRunning: false,
         bpm: 100,
         metroBeat: 0,
@@ -2236,10 +1966,6 @@
         recordedEvents: [],
         isPlayingBack: false,
         playbackTimers: [],
-        kidsMode: false,
-        kidsSongId: 'twinkle',
-        kidsStep: 0,
-        kidsSavedSettings: null,
         practiceMode: false,
         practiceSongId: (PM_SONGS[0] && PM_SONGS[0].id) || 'XM_01',
         practiceCategory: 'all',
@@ -2261,29 +1987,49 @@
         practiceSavedSettings: null
       };
 
-      // Load saved preferences safely
+      // Load saved preferences safely (migrating legacy/removed mode values cleanly to Studio Piano)
+      let needsPrefsMigration = false;
       try {
         const saved = JSON.parse(localStorage.getItem('zfold7_piano_prefs') || 'null');
         if (saved && typeof saved === 'object') {
-          if (['auto', 'dual', 'flex', 'single', 'kids', 'practice'].includes(saved.mode)) state.mode = saved.mode;
-          if (saved.voice) state.voice = saved.voice;
-          if (typeof saved.reverbMix === 'number') state.reverbMix = Math.min(1, Math.max(0, saved.reverbMix));
-          if (typeof saved.masterVolume === 'number') state.masterVolume = Math.min(1, Math.max(0, saved.masterVolume));
-          if (typeof saved.whiteKeyCount === 'number') state.whiteKeyCount = Math.min(22, Math.max(8, saved.whiteKeyCount));
-          if (typeof saved.upperOctave === 'number') state.upperOctave = Math.min(6, Math.max(1, saved.upperOctave));
-          if (typeof saved.lowerOctave === 'number') state.lowerOctave = Math.min(5, Math.max(1, saved.lowerOctave));
+          if (ALLOWED_MODES.includes(saved.mode)) {
+            state.mode = saved.mode;
+          } else {
+            state.mode = 'auto';
+            needsPrefsMigration = true;
+          }
+          if (Object.prototype.hasOwnProperty.call(saved, 'kidsSongId')) {
+            needsPrefsMigration = true;
+          }
+          if (['grand', 'epiano', 'bright', 'pad', 'musicbox'].includes(saved.voice)) state.voice = saved.voice;
+          if (typeof saved.reverbMix === 'number' && Number.isFinite(saved.reverbMix)) {
+            state.reverbMix = Math.min(1, Math.max(0, saved.reverbMix));
+          }
+          if (typeof saved.masterVolume === 'number' && Number.isFinite(saved.masterVolume)) {
+            state.masterVolume = Math.min(1, Math.max(0, saved.masterVolume));
+          }
+          if (typeof saved.whiteKeyCount === 'number' && Number.isFinite(saved.whiteKeyCount)) {
+            state.whiteKeyCount = Math.min(22, Math.max(8, Math.round(saved.whiteKeyCount)));
+          }
+          if (typeof saved.upperOctave === 'number' && Number.isFinite(saved.upperOctave)) {
+            state.upperOctave = Math.min(6, Math.max(1, Math.round(saved.upperOctave)));
+          }
+          if (typeof saved.lowerOctave === 'number' && Number.isFinite(saved.lowerOctave)) {
+            state.lowerOctave = Math.min(5, Math.max(1, Math.round(saved.lowerOctave)));
+          }
           if (typeof saved.sustainLock === 'boolean') state.sustainLock = saved.sustainLock;
           if (typeof saved.glissando === 'boolean') state.glissando = saved.glissando;
           if (typeof saved.velocitySensitive === 'boolean') state.velocitySensitive = saved.velocitySensitive;
           if (['en', 'ko', 'off'].includes(saved.labelMode)) state.labelMode = saved.labelMode;
-          if (typeof saved.bpm === 'number') state.bpm = Math.min(240, Math.max(40, saved.bpm));
-          if (typeof saved.kidsSongId === 'string' && saved.kidsSongId) state.kidsSongId = saved.kidsSongId;
+          if (typeof saved.bpm === 'number' && Number.isFinite(saved.bpm)) {
+            state.bpm = Math.min(240, Math.max(40, Math.round(saved.bpm)));
+          }
           if (typeof saved.practiceSongId === 'string' && PM_SONGS.some((s) => s.id === saved.practiceSongId)) {
             state.practiceSongId = saved.practiceSongId;
           }
           if (typeof saved.practiceCategory === 'string') state.practiceCategory = saved.practiceCategory;
           if (['both', 'rh', 'lh'].includes(saved.practiceHand)) state.practiceHand = saved.practiceHand;
-          if (typeof saved.practiceTempoPct === 'number') {
+          if (typeof saved.practiceTempoPct === 'number' && Number.isFinite(saved.practiceTempoPct)) {
             state.practiceTempoPct = Math.min(125, Math.max(50, Math.round(saved.practiceTempoPct)));
           }
           if (typeof saved.practiceSectionId === 'string' && saved.practiceSectionId) state.practiceSectionId = saved.practiceSectionId;
@@ -2298,9 +2044,7 @@
 
       function savePrefs() {
         try {
-          const savedCtx = (state.kidsMode && state.kidsSavedSettings)
-            ? state.kidsSavedSettings
-            : (state.practiceMode && state.practiceSavedSettings ? state.practiceSavedSettings : null);
+          const savedCtx = (state.practiceMode && state.practiceSavedSettings) ? state.practiceSavedSettings : null;
           const baseKeys = savedCtx ? savedCtx.whiteKeyCount : state.whiteKeyCount;
           const baseUpper = savedCtx ? savedCtx.upperOctave : state.upperOctave;
           const baseLower = (savedCtx && typeof savedCtx.lowerOctave === 'number') ? savedCtx.lowerOctave : state.lowerOctave;
@@ -2318,7 +2062,6 @@
             velocitySensitive: state.velocitySensitive,
             labelMode: baseLabel,
             bpm: state.bpm,
-            kidsSongId: state.kidsSongId,
             practiceSongId: state.practiceSongId,
             practiceCategory: state.practiceCategory,
             practiceHand: state.practiceHand,
@@ -2332,88 +2075,36 @@
         } catch (e) {}
       }
 
-      // --- Audio Engine (Web Audio API) ---
-      let audioCtx = null;
-      let masterGain = null;
-      let dryGain = null;
-      let wetGain = null;
-      let convolver = null;
-      let analyser = null;
-      let compressor = null;
+      if (needsPrefsMigration) {
+        savePrefs();
+      }
 
-      // Active voices: Map<midiNote, Array<voiceObj>>
-      const activeVoices = new Map();
+      // --- Audio Engine (StudioAudioEngine) ---
+      const audioEngine = new window.StudioAudioEngine({
+        reverbMix: state.reverbMix,
+        masterVolume: state.masterVolume
+      });
+      let visualizerData = null;
+
       // Sustained (released while pedal down): Set<midiNote>
       const sustainedNotes = new Set();
       // Currently physically held notes: Map<midiNote, count>
       const heldNotes = new Map();
-      // Pointer tracking: Map<pointerId, { row, midi, el }>
+      // Pointer tracking: Map<pointerId, { midi, el }>
       const activePointers = new Map();
       // PC keyboard tracking: Map<code, midi>
       const activePcKeys = new Map();
 
       function ensureAudio() {
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          audioCtx = new AudioContextClass({ latencyHint: 'interactive' });
-
-          compressor = audioCtx.createDynamicsCompressor();
-          compressor.threshold.value = -14;
-          compressor.knee.value = 18;
-          compressor.ratio.value = 6;
-          compressor.attack.value = 0.003;
-          compressor.release.value = 0.18;
-
-          masterGain = audioCtx.createGain();
-          masterGain.gain.value = state.masterVolume;
-
-          dryGain = audioCtx.createGain();
-          wetGain = audioCtx.createGain();
-          updateReverbMix();
-
-          convolver = audioCtx.createConvolver();
-          convolver.buffer = createImpulseResponse(audioCtx, 2.2, 2.6);
-
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 1024;
-          analyser.smoothingTimeConstant = 0.82;
-
-          dryGain.connect(compressor);
-          convolver.connect(wetGain);
-          wetGain.connect(compressor);
-
-          compressor.connect(masterGain);
-          masterGain.connect(analyser);
-          analyser.connect(audioCtx.destination);
+        audioEngine.ensureContext();
+        const analyserNode = audioEngine.getAnalyser();
+        if (analyserNode && (!visualizerData || visualizerData.length !== analyserNode.fftSize)) {
+          visualizerData = new Uint8Array(analyserNode.fftSize);
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-      }
-
-      function createImpulseResponse(ctx, duration, decay) {
-        const rate = ctx.sampleRate;
-        const length = Math.floor(rate * duration);
-        const impulse = ctx.createBuffer(2, length, rate);
-        for (let ch = 0; ch < 2; ch++) {
-          const data = impulse.getChannelData(ch);
-          for (let i = 0; i < length; i++) {
-            const env = Math.pow(1 - i / length, decay);
-            data[i] = (Math.random() * 2 - 1) * env * 0.55;
-          }
-        }
-        return impulse;
       }
 
       function updateReverbMix() {
-        if (!dryGain || !wetGain) return;
-        const mix = state.reverbMix;
-        dryGain.gain.setTargetAtTime(1 - mix * 0.45, audioCtx.currentTime, 0.02);
-        wetGain.gain.setTargetAtTime(mix * 0.85, audioCtx.currentTime, 0.02);
-      }
-
-      function midiToFreq(midi) {
-        return 440 * Math.pow(2, (midi - 69) / 12);
+        audioEngine.setReverbMix(state.reverbMix);
       }
 
       function formatNoteName(midi, mode) {
@@ -2429,26 +2120,14 @@
 
       function triggerNoteOn(midi, velocity = 0.82, record = true) {
         ensureAudio();
-        const now = audioCtx.currentTime;
-        const freq = midiToFreq(midi);
         const vel = Math.max(0.18, Math.min(1.0, velocity));
 
-        // If re-striking a sustained note, gently fade old voice
-        if (activeVoices.has(midi)) {
-          stopVoicesForMidi(midi, 0.04);
-        }
         sustainedNotes.delete(midi);
-
-        const voiceNode = synthesizeVoice(freq, vel, now, state.voice);
-        if (!activeVoices.has(midi)) activeVoices.set(midi, []);
-        activeVoices.get(midi).push(voiceNode);
+        audioEngine.noteOn(midi, vel, state.voice);
 
         heldNotes.set(midi, (heldNotes.get(midi) || 0) + 1);
         updateKeyVisuals(midi, true);
         updateChordMonitor();
-        if (record && state.kidsMode) {
-          handleKidsNoteInput(midi);
-        }
         if (record && state.practiceMode && !state.practicePreviewing) {
           handlePracticeNoteInput(midi);
         }
@@ -2484,189 +2163,19 @@
         if (isSustainActive()) {
           sustainedNotes.add(midi);
         } else {
-          const releaseSec = state.voice === 'pad' ? 0.85 : (state.voice === 'musicbox' ? 0.7 : 0.24);
-          stopVoicesForMidi(midi, releaseSec);
+          const releaseSec = state.voice === 'pad' ? 0.78 : (state.voice === 'musicbox' ? 0.65 : 0.24);
+          audioEngine.stopMidi(midi, releaseSec);
         }
       }
 
       function releaseAllSustained() {
-        const releaseSec = state.voice === 'pad' ? 0.8 : 0.25;
+        const releaseSec = state.voice === 'pad' ? 0.75 : 0.25;
         sustainedNotes.forEach((midi) => {
           if (!heldNotes.has(midi)) {
-            stopVoicesForMidi(midi, releaseSec);
+            audioEngine.stopMidi(midi, releaseSec);
           }
         });
         sustainedNotes.clear();
-      }
-
-      function stopVoicesForMidi(midi, releaseTime) {
-        const list = activeVoices.get(midi);
-        if (!list || !audioCtx) return;
-        const now = audioCtx.currentTime;
-        list.forEach((v) => {
-          try {
-            v.env.gain.cancelScheduledValues(now);
-            v.env.gain.setValueAtTime(Math.max(0.0001, v.env.gain.value), now);
-            v.env.gain.exponentialRampToValueAtTime(0.0001, now + releaseTime);
-            v.oscs.forEach((o) => o.stop(now + releaseTime + 0.03));
-          } catch (e) {}
-        });
-        activeVoices.delete(midi);
-      }
-
-      function synthesizeVoice(freq, vel, now, voiceType) {
-        const env = audioCtx.createGain();
-        const filter = audioCtx.createBiquadFilter();
-        const oscs = [];
-
-        env.connect(dryGain);
-        env.connect(convolver);
-
-        if (voiceType === 'grand' || voiceType === 'bright') {
-          const isBright = voiceType === 'bright';
-          filter.type = 'lowpass';
-          const startCutoff = Math.min(14000, freq * (isBright ? 10 : 6.5) * (0.6 + vel * 0.6));
-          const endCutoff = Math.min(4000, freq * (isBright ? 3.2 : 1.9));
-          filter.frequency.setValueAtTime(startCutoff, now);
-          filter.frequency.exponentialRampToValueAtTime(Math.max(240, endCutoff), now + 1.4);
-          filter.Q.value = isBright ? 1.2 : 0.7;
-          filter.connect(env);
-
-          // Harmonic stack
-          const partials = isBright
-            ? [
-                { mult: 1, type: 'triangle', gain: 0.52, detune: 0 },
-                { mult: 2, type: 'sawtooth', gain: 0.22, detune: 2 },
-                { mult: 3, type: 'sine', gain: 0.16, detune: -2 },
-                { mult: 4, type: 'sine', gain: 0.09, detune: 3 }
-              ]
-            : [
-                { mult: 1, type: 'triangle', gain: 0.62, detune: -1.5 },
-                { mult: 1, type: 'sine', gain: 0.34, detune: 1.5 },
-                { mult: 2, type: 'sine', gain: 0.22, detune: 0.8 },
-                { mult: 3, type: 'sine', gain: 0.09, detune: -1.2 }
-              ];
-
-          partials.forEach((p) => {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = p.type;
-            osc.frequency.setValueAtTime(freq * p.mult, now);
-            osc.detune.setValueAtTime(p.detune, now);
-            g.gain.setValueAtTime(p.gain, now);
-            osc.connect(g);
-            g.connect(filter);
-            osc.start(now);
-            oscs.push(osc);
-          });
-
-          // Subtle hammer transient
-          const hammerOsc = audioCtx.createOscillator();
-          const hammerGain = audioCtx.createGain();
-          hammerOsc.type = 'triangle';
-          hammerOsc.frequency.setValueAtTime(freq * 4.02, now);
-          hammerGain.gain.setValueAtTime(0.14 * vel, now);
-          hammerGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
-          hammerOsc.connect(hammerGain);
-          hammerGain.connect(env);
-          hammerOsc.start(now);
-          hammerOsc.stop(now + 0.055);
-
-          const peak = 0.42 * vel;
-          env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(peak, now + 0.008);
-          env.gain.exponentialRampToValueAtTime(peak * 0.48, now + 0.35);
-          env.gain.exponentialRampToValueAtTime(0.0008, now + 4.8);
-        } else if (voiceType === 'epiano') {
-          // Rhodes-like FM tine + warm sine
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(Math.min(7000, freq * 5.5), now);
-          filter.connect(env);
-
-          const carrier = audioCtx.createOscillator();
-          const mod = audioCtx.createOscillator();
-          const modGain = audioCtx.createGain();
-
-          carrier.type = 'sine';
-          carrier.frequency.setValueAtTime(freq, now);
-
-          mod.type = 'sine';
-          mod.frequency.setValueAtTime(freq * 14, now);
-          modGain.gain.setValueAtTime(freq * 0.45 * vel, now);
-          modGain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
-
-          mod.connect(modGain);
-          modGain.connect(carrier.frequency);
-
-          const body = audioCtx.createOscillator();
-          const bodyGain = audioCtx.createGain();
-          body.type = 'triangle';
-          body.frequency.setValueAtTime(freq, now);
-          bodyGain.gain.setValueAtTime(0.28, now);
-
-          carrier.connect(filter);
-          body.connect(bodyGain);
-          bodyGain.connect(filter);
-
-          carrier.start(now);
-          mod.start(now);
-          body.start(now);
-          oscs.push(carrier, mod, body);
-
-          const peak = 0.44 * vel;
-          env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(peak, now + 0.012);
-          env.gain.exponentialRampToValueAtTime(peak * 0.55, now + 0.4);
-          env.gain.exponentialRampToValueAtTime(0.001, now + 4.2);
-        } else if (voiceType === 'pad') {
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(Math.min(3600, freq * 3.8), now);
-          filter.Q.value = 1.6;
-          filter.connect(env);
-
-          [-9, 0, 9].forEach((det) => {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = det === 0 ? 'triangle' : 'sawtooth';
-            osc.frequency.setValueAtTime(freq, now);
-            osc.detune.setValueAtTime(det, now);
-            g.gain.setValueAtTime(det === 0 ? 0.34 : 0.16, now);
-            osc.connect(g);
-            g.connect(filter);
-            osc.start(now);
-            oscs.push(osc);
-          });
-
-          const peak = 0.34 * vel;
-          env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(peak, now + 0.24);
-          env.gain.exponentialRampToValueAtTime(peak * 0.72, now + 1.8);
-        } else {
-          // Music Box
-          const osc1 = audioCtx.createOscillator();
-          const osc2 = audioCtx.createOscillator();
-          const g2 = audioCtx.createGain();
-          osc1.type = 'sine';
-          osc1.frequency.setValueAtTime(freq * 2, now);
-          osc2.type = 'sine';
-          osc2.frequency.setValueAtTime(freq * 5.4, now);
-          g2.gain.setValueAtTime(0.22 * vel, now);
-          g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
-
-          osc1.connect(env);
-          osc2.connect(g2);
-          g2.connect(env);
-          osc1.start(now);
-          osc2.start(now);
-          oscs.push(osc1, osc2);
-
-          const peak = 0.36 * vel;
-          env.gain.setValueAtTime(0.0001, now);
-          env.gain.linearRampToValueAtTime(peak, now + 0.004);
-          env.gain.exponentialRampToValueAtTime(0.0008, now + 2.4);
-        }
-
-        return { env, oscs };
       }
 
       // --- Chord Detection ---
@@ -2762,11 +2271,7 @@
 
           const labelSpan = document.createElement('span');
           labelSpan.className = 'key-label';
-          if (state.kidsMode) {
-            labelSpan.textContent = NOTE_NAMES_KO[wn.pc];
-          } else {
-            labelSpan.textContent = state.labelMode === 'off' ? '' : formatNoteName(wn.midi, state.labelMode);
-          }
+          labelSpan.textContent = state.labelMode === 'off' ? '' : formatNoteName(wn.midi, state.labelMode);
           key.appendChild(labelSpan);
 
           if (rowType === 'upper') {
@@ -2819,7 +2324,6 @@
         document.getElementById('upperOctVal').textContent = `C${state.upperOctave}`;
         document.getElementById('lowerOctVal').textContent = `C${state.lowerOctave}`;
         document.getElementById('keysCountVal').textContent = String(state.whiteKeyCount);
-        if (state.kidsMode) updateKidsGuideHighlight();
         if (state.practiceMode) updatePracticeGuideHighlight();
       }
 
@@ -2953,7 +2457,21 @@
         }
       });
 
-      // --- Z Fold 7 Screen Detection & Layout Switching ---
+      window.addEventListener('blur', () => {
+        activePcKeys.forEach((midi) => triggerNoteOff(midi));
+        activePcKeys.clear();
+        activePointers.forEach((prev) => {
+          if (prev && prev.midi !== null) triggerNoteOff(prev.midi);
+        });
+        activePointers.clear();
+        if (state.sustainHold) {
+          state.sustainHold = false;
+          updateSustainUI();
+          if (!isSustainActive()) releaseAllSustained();
+        }
+      });
+
+      // --- Screen Detection & Layout Switching ---
       function applyLayoutMode() {
         const shell = document.getElementById('appShell');
         const badge = document.getElementById('screenProfileBadge');
@@ -2961,6 +2479,10 @@
         const w = window.innerWidth;
         const h = window.innerHeight;
         const ratio = w / Math.max(1, h);
+
+        if (!ALLOWED_MODES.includes(state.mode)) {
+          state.mode = 'auto';
+        }
 
         let target = state.mode;
         const isFlexHardware = window.matchMedia && window.matchMedia('(vertical-viewport-segments: 2)').matches;
@@ -2980,19 +2502,7 @@
           shell.classList.remove('auto-mode');
         }
 
-        const enteringKids = state.mode === 'kids';
         const enteringPractice = state.mode === 'practice';
-
-        if (!enteringKids && state.kidsMode) {
-          state.kidsMode = false;
-          if (state.kidsSavedSettings) {
-            state.whiteKeyCount = state.kidsSavedSettings.whiteKeyCount;
-            state.upperOctave = state.kidsSavedSettings.upperOctave;
-            state.labelMode = state.kidsSavedSettings.labelMode;
-            state.kidsSavedSettings = null;
-            updateLabelBtnText();
-          }
-        }
 
         if (!enteringPractice && state.practiceMode) {
           state.practiceMode = false;
@@ -3006,20 +2516,6 @@
             state.practiceSavedSettings = null;
             updateLabelBtnText();
           }
-        }
-
-        if (enteringKids && !state.kidsMode) {
-          state.kidsSavedSettings = {
-            whiteKeyCount: state.whiteKeyCount,
-            upperOctave: state.upperOctave,
-            labelMode: state.labelMode
-          };
-          state.kidsMode = true;
-          state.whiteKeyCount = 8; // C4..C5 big rainbow keys for kids
-          state.upperOctave = 4;
-          state.labelMode = 'ko';
-          state.kidsStep = 0;
-          updateLabelBtnText();
         }
 
         if (enteringPractice && !state.practiceMode) {
@@ -3039,21 +2535,14 @@
           fitPracticeKeyboardRanges();
           state.resolvedLayout = state.practiceHand === 'both' ? 'dual' : 'single';
         } else {
-          state.resolvedLayout = enteringKids ? 'single' : target;
+          state.resolvedLayout = target;
         }
 
-        shell.classList.remove('layout-dual', 'layout-flex', 'layout-single', 'kids-active', 'practice-active');
+        shell.classList.remove('layout-dual', 'layout-flex', 'layout-single', 'practice-active');
         shell.classList.add(`layout-${state.resolvedLayout}`);
-        if (state.kidsMode) shell.classList.add('kids-active');
         if (state.practiceMode) shell.classList.add('practice-active');
 
-        if (state.kidsMode) {
-          badge.textContent = '어린이 배우기 · 큰 무지개 도레미 건반';
-          upperTitle.textContent = '무지개 도레미 건반 (반짝이는 건반을 눌러보세요!)';
-          if (lowerTitle) lowerTitle.textContent = '하단 건반 (왼손 · 베이스/코드)';
-          renderAllKeyboards();
-          renderKidsGuide();
-        } else if (state.practiceMode) {
+        if (state.practiceMode) {
           const song = getCurrentPracticeSong();
           badge.textContent = song ? `PIANO MONICA 연습 · ${song.categoryLabel}` : 'PIANO MONICA 곡 연습';
           if (state.practiceHand === 'lh') {
@@ -3098,7 +2587,6 @@
             dual: '2단 양손 건반 모드',
             flex: '플렉스 모드 (상단 모니터 / 하단 건반)',
             single: '1단 와이드 건반 모드',
-            kids: '어린이 도레미 배우기 모드 시작!',
             practice: 'PIANO MONICA 따라치기 연습 모드 시작!'
           };
           showToast(modeLabelMap[state.mode]);
@@ -3156,7 +2644,7 @@
       reverbSlider.value = String(Math.round(state.reverbMix * 100));
       reverbSlider.addEventListener('input', (e) => {
         state.reverbMix = Number(e.target.value) / 100;
-        if (audioCtx) updateReverbMix();
+        updateReverbMix();
         savePrefs();
       });
 
@@ -3164,9 +2652,7 @@
       volumeSlider.value = String(Math.round(state.masterVolume * 100));
       volumeSlider.addEventListener('input', (e) => {
         state.masterVolume = Number(e.target.value) / 100;
-        if (masterGain && audioCtx) {
-          masterGain.gain.setTargetAtTime(state.masterVolume, audioCtx.currentTime, 0.02);
-        }
+        audioEngine.setMasterVolume(state.masterVolume);
         savePrefs();
       });
 
@@ -3263,17 +2749,7 @@
 
       function playMetronomeClick(isAccent) {
         ensureAudio();
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(isAccent ? 1280 : 880, now);
-        gain.gain.setValueAtTime(isAccent ? 0.25 : 0.14, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-        osc.connect(gain);
-        gain.connect(masterGain);
-        osc.start(now);
-        osc.stop(now + 0.045);
+        audioEngine.playMetronomeClick(isAccent);
       }
 
       function stepMetronome() {
@@ -3467,165 +2943,7 @@
         });
       });
 
-      // --- Kids Learning Mode Songs & Guided Practice ---
-      const KIDS_SONGS = {
-        twinkle: {
-          title: '반짝반짝 작은 별',
-          notes: [
-            { midi: 60, lyric: '반' }, { midi: 60, lyric: '짝' }, { midi: 67, lyric: '반' }, { midi: 67, lyric: '짝' },
-            { midi: 69, lyric: '작' }, { midi: 69, lyric: '은' }, { midi: 67, lyric: '별' },
-            { midi: 65, lyric: '아' }, { midi: 65, lyric: '름' }, { midi: 64, lyric: '답' }, { midi: 64, lyric: '게' },
-            { midi: 62, lyric: '비' }, { midi: 62, lyric: '치' }, { midi: 60, lyric: '네' }
-          ]
-        },
-        schoolbell: {
-          title: '학교종이 땡땡땡',
-          notes: [
-            { midi: 67, lyric: '학' }, { midi: 67, lyric: '교' }, { midi: 69, lyric: '종' }, { midi: 69, lyric: '이' },
-            { midi: 67, lyric: '땡' }, { midi: 67, lyric: '땡' }, { midi: 64, lyric: '땡' },
-            { midi: 67, lyric: '어' }, { midi: 67, lyric: '서' }, { midi: 64, lyric: '모' }, { midi: 64, lyric: '이' },
-            { midi: 62, lyric: '자' },
-            { midi: 67, lyric: '선' }, { midi: 67, lyric: '생' }, { midi: 69, lyric: '님' }, { midi: 69, lyric: '이' },
-            { midi: 67, lyric: '우' }, { midi: 67, lyric: '리' }, { midi: 64, lyric: '를' },
-            { midi: 67, lyric: '기' }, { midi: 64, lyric: '다' }, { midi: 62, lyric: '리' }, { midi: 64, lyric: '신' },
-            { midi: 60, lyric: '다' }
-          ]
-        },
-        butterfly: {
-          title: '나비야',
-          notes: [
-            { midi: 67, lyric: '나' }, { midi: 64, lyric: '비' }, { midi: 64, lyric: '야' },
-            { midi: 65, lyric: '나' }, { midi: 62, lyric: '비' }, { midi: 62, lyric: '야' },
-            { midi: 60, lyric: '이' }, { midi: 62, lyric: '리' }, { midi: 64, lyric: '날' }, { midi: 65, lyric: '아' },
-            { midi: 67, lyric: '오' }, { midi: 67, lyric: '너' }, { midi: 67, lyric: '라' }
-          ]
-        },
-        airplane: {
-          title: '비행기',
-          notes: [
-            { midi: 64, lyric: '떴' }, { midi: 62, lyric: '다' }, { midi: 60, lyric: '떴' }, { midi: 62, lyric: '다' },
-            { midi: 64, lyric: '비' }, { midi: 64, lyric: '행' }, { midi: 64, lyric: '기' },
-            { midi: 62, lyric: '날' }, { midi: 62, lyric: '아' }, { midi: 62, lyric: '라' },
-            { midi: 64, lyric: '날' }, { midi: 67, lyric: '아' }, { midi: 67, lyric: '라' },
-            { midi: 64, lyric: '높' }, { midi: 62, lyric: '이' }, { midi: 60, lyric: '높' }, { midi: 62, lyric: '이' },
-            { midi: 64, lyric: '날' }, { midi: 64, lyric: '아' }, { midi: 64, lyric: '라' },
-            { midi: 62, lyric: '우' }, { midi: 62, lyric: '리' }, { midi: 64, lyric: '비' }, { midi: 62, lyric: '행' },
-            { midi: 60, lyric: '기' }
-          ]
-        },
-        bears: {
-          title: '곰 세 마리',
-          notes: [
-            { midi: 60, lyric: '곰' }, { midi: 60, lyric: '세' }, { midi: 60, lyric: '마' }, { midi: 60, lyric: '리' }, { midi: 60, lyric: '가' },
-            { midi: 64, lyric: '한' }, { midi: 67, lyric: '집' }, { midi: 67, lyric: '에' }, { midi: 64, lyric: '있' }, { midi: 60, lyric: '어' },
-            { midi: 67, lyric: '아' }, { midi: 67, lyric: '빠' }, { midi: 64, lyric: '곰' },
-            { midi: 67, lyric: '엄' }, { midi: 67, lyric: '마' }, { midi: 64, lyric: '곰' },
-            { midi: 60, lyric: '애' }, { midi: 60, lyric: '기' }, { midi: 60, lyric: '곰' }
-          ]
-        },
-        rabbit: {
-          title: '산토끼',
-          notes: [
-            { midi: 67, lyric: '산' }, { midi: 64, lyric: '토' }, { midi: 64, lyric: '끼' },
-            { midi: 67, lyric: '토' }, { midi: 64, lyric: '끼' }, { midi: 60, lyric: '야' },
-            { midi: 62, lyric: '어' }, { midi: 64, lyric: '디' }, { midi: 62, lyric: '를' }, { midi: 60, lyric: '가' }, { midi: 64, lyric: '느' }, { midi: 67, lyric: '냐' },
-            { midi: 72, lyric: '깡' }, { midi: 69, lyric: '총' }, { midi: 72, lyric: '깡' }, { midi: 67, lyric: '총' },
-            { midi: 69, lyric: '뛰' }, { midi: 67, lyric: '면' }, { midi: 64, lyric: '서' },
-            { midi: 67, lyric: '어' }, { midi: 64, lyric: '디' }, { midi: 62, lyric: '를' }, { midi: 64, lyric: '가' }, { midi: 60, lyric: '느' }, { midi: 60, lyric: '냐' }
-          ]
-        },
-        birthday: {
-          title: '생일 축하합니다',
-          notes: [
-            { midi: 60, lyric: '생' }, { midi: 60, lyric: '일' }, { midi: 62, lyric: '축' }, { midi: 60, lyric: '하' }, { midi: 65, lyric: '합' }, { midi: 64, lyric: '니' }, { midi: 64, lyric: '다' },
-            { midi: 60, lyric: '생' }, { midi: 60, lyric: '일' }, { midi: 62, lyric: '축' }, { midi: 60, lyric: '하' }, { midi: 67, lyric: '합' }, { midi: 65, lyric: '니' }, { midi: 65, lyric: '다' },
-            { midi: 60, lyric: '사' }, { midi: 60, lyric: '랑' }, { midi: 72, lyric: '하' }, { midi: 69, lyric: '는' }, { midi: 65, lyric: '우' }, { midi: 64, lyric: '리' }, { midi: 62, lyric: '님' },
-            { midi: 69, lyric: '생' }, { midi: 69, lyric: '일' }, { midi: 67, lyric: '축' }, { midi: 65, lyric: '하' }, { midi: 67, lyric: '합' }, { midi: 65, lyric: '니' }, { midi: 65, lyric: '다' }
-          ]
-        },
-        jingle: {
-          title: '징글벨',
-          notes: [
-            { midi: 64, lyric: '종' }, { midi: 64, lyric: '소' }, { midi: 64, lyric: '리' },
-            { midi: 64, lyric: '울' }, { midi: 64, lyric: '려' }, { midi: 64, lyric: '라' },
-            { midi: 64, lyric: '종' }, { midi: 67, lyric: '소' }, { midi: 60, lyric: '리' }, { midi: 62, lyric: '울' }, { midi: 64, lyric: '려' },
-            { midi: 65, lyric: '우' }, { midi: 65, lyric: '리' }, { midi: 65, lyric: '썰' }, { midi: 65, lyric: '매' },
-            { midi: 65, lyric: '빨' }, { midi: 64, lyric: '리' }, { midi: 64, lyric: '달' }, { midi: 64, lyric: '려' },
-            { midi: 64, lyric: '종' }, { midi: 62, lyric: '소' }, { midi: 62, lyric: '리' }, { midi: 64, lyric: '울' }, { midi: 62, lyric: '려' }, { midi: 67, lyric: '라' }
-          ]
-        },
-        free: {
-          title: '자유 연주',
-          notes: []
-        }
-      };
-
-      function getCurrentKidsSong() {
-        return KIDS_SONGS[state.kidsSongId] || KIDS_SONGS.twinkle;
-      }
-
-      function updateKidsGuideHighlight() {
-        document.querySelectorAll('.piano-keys .guide-target').forEach((el) => el.classList.remove('guide-target'));
-        document.querySelectorAll('.piano-keys .guide-star').forEach((el) => el.remove());
-
-        if (!state.kidsMode) return;
-        const song = getCurrentKidsSong();
-        if (!song.notes.length || state.kidsStep >= song.notes.length) return;
-
-        const targetMidi = song.notes[state.kidsStep].midi;
-        const keyEl = document.querySelector(`#upperKeys [data-midi="${targetMidi}"]`);
-        if (keyEl) {
-          keyEl.classList.add('guide-target');
-          const badge = document.createElement('span');
-          badge.className = 'guide-star';
-          badge.textContent = '★ 여기!';
-          keyEl.appendChild(badge);
-        }
-      }
-
-      function renderKidsGuide() {
-        const strip = document.getElementById('kidsGuideStrip');
-        const fill = document.getElementById('kidsProgressFill');
-        const score = document.getElementById('kidsStarScore');
-        const cheer = document.getElementById('kidsCheerBanner');
-        const song = getCurrentKidsSong();
-
-        if (!song.notes.length) {
-          strip.innerHTML = '<span style="font-size:13px; color:#fde047; font-weight:700;">🌈 무지개 도레미 건반을 마음껏 눌러보며 소리를 익혀보세요!</span>';
-          fill.style.width = '100%';
-          score.textContent = '🌈 자유 연주';
-          cheer.classList.remove('show');
-          updateKidsGuideHighlight();
-          return;
-        }
-
-        const total = song.notes.length;
-        const done = Math.min(state.kidsStep, total);
-        fill.style.width = `${Math.round((done / total) * 100)}%`;
-        score.textContent = `⭐ ${done} / ${total}`;
-
-        strip.innerHTML = song.notes.map((n, idx) => {
-          const solfege = NOTE_NAMES_KO[n.midi % 12];
-          const cls = idx < state.kidsStep ? 'done' : (idx === state.kidsStep ? 'current' : '');
-          return `<div class="kids-note-chip ${cls}" data-step="${idx}"><span class="chip-solfege">${solfege}</span><span class="chip-lyric">${n.lyric}</span></div>`;
-        }).join('');
-
-        const activeChip = strip.querySelector('.kids-note-chip.current');
-        if (activeChip) {
-          activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
-
-        if (state.kidsStep >= total) {
-          document.getElementById('kidsCheerText').textContent = `🎉 "${song.title}" 완주 성공! 정말 잘했어요!`;
-          cheer.classList.add('show');
-        } else {
-          cheer.classList.remove('show');
-        }
-
-        updateKidsGuideHighlight();
-      }
-
-      function playKidsSuccessChime() {
+      function playSuccessChime() {
         ensureAudio();
         const notes = [60, 64, 67, 72];
         notes.forEach((m, i) => {
@@ -3635,63 +2953,6 @@
           }, i * 110);
         });
       }
-
-      function handleKidsNoteInput(midi) {
-        const song = getCurrentKidsSong();
-        if (!song.notes.length || state.kidsStep >= song.notes.length) return;
-        const expected = song.notes[state.kidsStep].midi;
-        if (midi === expected) {
-          state.kidsStep++;
-          renderKidsGuide();
-          if (state.kidsStep >= song.notes.length) {
-            setTimeout(playKidsSuccessChime, 260);
-          }
-        }
-      }
-
-      const kidsSongSelect = document.getElementById('kidsSongSelect');
-      if ([...kidsSongSelect.options].some((o) => o.value === state.kidsSongId)) {
-        kidsSongSelect.value = state.kidsSongId;
-      }
-      kidsSongSelect.addEventListener('change', (e) => {
-        stopPlayback();
-        state.kidsSongId = e.target.value;
-        state.kidsStep = 0;
-        savePrefs();
-        renderKidsGuide();
-      });
-
-      document.getElementById('kidsRestartBtn').addEventListener('click', () => {
-        stopPlayback();
-        state.kidsStep = 0;
-        renderKidsGuide();
-        showToast('처음부터 다시 시작해요!');
-      });
-
-      document.getElementById('kidsPlayAgainBtn').addEventListener('click', () => {
-        stopPlayback();
-        state.kidsStep = 0;
-        renderKidsGuide();
-      });
-
-      document.getElementById('kidsPreviewBtn').addEventListener('click', () => {
-        const song = getCurrentKidsSong();
-        if (!song.notes.length) {
-          showToast('동요를 선택하면 미리 들을 수 있어요!');
-          return;
-        }
-        stopPlayback();
-        ensureAudio();
-        state.isPlayingBack = true;
-        showToast(`미리 듣기: ${song.title}`);
-
-        song.notes.forEach((n, idx) => {
-          const start = idx * 430;
-          state.playbackTimers.push(setTimeout(() => triggerNoteOn(n.midi, 0.8, false), start));
-          state.playbackTimers.push(setTimeout(() => triggerNoteOff(n.midi, false), start + 360));
-        });
-        state.playbackTimers.push(setTimeout(() => stopPlayback(), song.notes.length * 430 + 300));
-      });
 
       // --- PIANOMONICA Practice Mode Engine & UI ---
       function getCurrentPracticeSong() {
@@ -3901,9 +3162,9 @@
               }
               if (state.practiceLoop) {
                 state.practiceStep = 0;
-                showToast('🔁 구간 처음부터 반복 연습!');
+                showToast('구간 처음부터 반복 연습');
               } else {
-                setTimeout(playKidsSuccessChime, 260);
+                setTimeout(playSuccessChime, 260);
               }
             }
             renderPracticeUI();
@@ -4212,14 +3473,14 @@
         ctx.lineWidth = 2;
         ctx.beginPath();
 
-        if (analyser) {
-          const bufLen = analyser.fftSize;
-          const data = new Uint8Array(bufLen);
-          analyser.getByteTimeDomainData(data);
+        const analyserNode = audioEngine.getAnalyser();
+        if (analyserNode && visualizerData) {
+          const bufLen = visualizerData.length;
+          analyserNode.getByteTimeDomainData(visualizerData);
           const slice = w / bufLen;
           let x = 0;
           for (let i = 0; i < bufLen; i++) {
-            const v = (data[i] - 128) / 128;
+            const v = (visualizerData[i] - 128) / 128;
             const y = h / 2 + v * (h * 0.44);
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
@@ -4308,7 +3569,7 @@
       requestAnimationFrame(animLoop);
     })();
   </script>
-  <div id="upd" class="pwa-upd" role="status" aria-live="polite"><span>✨ 새 버전이 준비되었어요</span><button type="button" id="updb">업데이트</button><button type="button" id="updc" aria-label="닫기">✕</button></div>
+  <div id="upd" class="pwa-upd" role="status" aria-live="polite"><span>새 버전이 준비되었습니다</span><button type="button" id="updb">업데이트</button><button type="button" id="updc" aria-label="닫기">✕</button></div>
   <script>
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       let wsw = null, regRef = null, rel = false;
